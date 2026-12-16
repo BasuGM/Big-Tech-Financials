@@ -84,6 +84,50 @@ test("PNG and SVG exports download from a company page", async ({ page }) => {
   expect(text).toContain("FY2025");
 });
 
+test("profit sources share the anatomy chart", async ({ page }) => {
+  await page.goto(sitePath("/companies/apple/?year=2025"));
+  const chart = page.getByRole("img", { name: /revenue flow Sankey/ });
+  const before = await chart.boundingBox();
+  await page.getByRole("radio", { name: "Profit Sources" }).check();
+  await expect(page.getByRole("radio", { name: "Profit Sources" })).toBeChecked();
+  await expect(page.getByText("Operating profit", { exact: true })).toBeVisible();
+  const profitChart = page.getByRole("img", { name: /operating profit Sankey/ });
+  const after = await profitChart.boundingBox();
+  expect(after?.height).toBe(before?.height);
+  expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThanOrEqual(1);
+
+  await page.getByLabel("Profit classification").click();
+  await page.getByRole("option", { name: "Gross profit by Products and Services" }).click();
+  await expect(page.getByText("Gross profit", { exact: true })).toBeVisible();
+  const gross = page.getByRole("img", { name: /gross profit Sankey/ });
+  const grossBox = await gross.boundingBox();
+  expect(grossBox?.height).toBe(before?.height);
+
+  const png = page.waitForEvent("download");
+  await page.getByRole("button", { name: "PNG" }).click();
+  const file = await png;
+  expect(file.suggestedFilename()).toMatch(/apple-fy2025-gross-profit-product-and-service-groups/);
+
+  await page.goto(sitePath("/companies/meta/?year=2025&chart=profit"));
+  await page.getByRole("option", { name: "Family of Apps" }).click();
+  const reading = page.locator("p").filter({ hasText: "Family of Apps" }).last();
+  await expect(reading).toContainText("per $100 of revenue");
+  await expect(reading).toContainText("of consolidated operating profit");
+  await expect(reading).toContainText("123.0%");
+
+  await page.goto(sitePath("/companies/microsoft/?year=2025&chart=profit"));
+  await expect(page.getByLabel("Profit classification")).toHaveCount(0);
+  await expect(page.getByText("Operating profit", { exact: true })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(sitePath("/companies/tesla/?year=2025&chart=profit"));
+  await expect(page.getByText("Gross profit", { exact: true })).toBeVisible();
+  await page.getByRole("option", { name: /Services and other/ }).click();
+  await expect(page.getByText("Derived").first()).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+  expect(overflow).toBe(false);
+});
+
 test("the mobile menu opens", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(sitePath("/"));

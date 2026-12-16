@@ -55,7 +55,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .next/cache
-          key: ${{ runner.os }}-nextjs-ci-${{ matrix.target }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'BigTechFinancials-reference.json', 'next.config.ts', 'tsconfig.json') }}
+          key: ${{ runner.os }}-nextjs-ci-${{ matrix.target }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'BigTechFinancials-reference-v2.json', 'next.config.ts', 'tsconfig.json') }}
           restore-keys: |
             ${{ runner.os }}-nextjs-ci-${{ matrix.target }}-${{ hashFiles('package-lock.json') }}-
 

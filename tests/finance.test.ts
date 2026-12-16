@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getCompanies, defaultComparisonYear, coverage } from "@/lib/data/selectors";
+import { getCompanies, getCompany, periodFor, defaultComparisonYear, coverage } from "@/lib/data/selectors";
 import { dataset } from "@/lib/data/load";
 import { validateDataset } from "@/lib/data/validate";
 import { applyScenario, identityInput, sameStatement } from "@/lib/finance/scenario";
-import { buildStatementGraph, prepareHistorical } from "@/lib/finance/flow";
+import { buildStatementGraph, prepareHistorical, prepareProfitGraph } from "@/lib/finance/flow";
 import { concentration, rdExpense, revenueYoy, margins } from "@/lib/finance/metrics";
-import { formatMillions } from "@/lib/finance/format";
+import { formatMillions, formatPer100, formatPercent } from "@/lib/finance/format";
 import { parseExplorer, parseCompare } from "@/lib/routing/query";
 import { columnStats } from "@/lib/finance/flow";
 import { sharedPlotHeights } from "@/lib/charts/scale";
@@ -129,6 +129,47 @@ describe("flow scale", () => {
   });
 });
 
+describe("profit sources", () => {
+  it("keeps three columns and does not clamp signed shares", () => {
+    const meta = getCompany("meta");
+    const period = meta ? periodFor(meta, 2025) : undefined;
+    const view = period?.profitBreakdowns[0];
+    expect(view).toBeTruthy();
+    const graph = prepareProfitGraph(view!, period!.incomeStatement.revenue);
+    expect(new Set(graph.nodes.map((node) => node.depth))).toEqual(new Set([0, 1, 2]));
+    const apps = graph.nodes.find((node) => node.name === "Family of Apps");
+    const labs = graph.nodes.find((node) => node.name === "Reality Labs");
+    expect(apps?.signedShare).toBeGreaterThan(100);
+    expect(labs?.signedShare).toBeLessThan(0);
+    expect(apps?.signedShare).toBeCloseTo(view!.items.find((item) => item.label === "Family of Apps")!.signedShareOfConsolidatedProfitPct!, 4);
+    expect(formatPercent(apps!.signedShare)).toBe("123.0%");
+    expect(formatPercent(labs!.signedShare)).toBe("−23.0%");
+    expect(formatPer100(132.4)).toBe("$132.4");
+    expect(formatPer100(-4.6)).toBe("−$4.6");
+  });
+
+  it("routes Apple corporate costs out of the operating-profit pool", () => {
+    const apple = getCompany("apple");
+    const period = apple ? periodFor(apple, 2025) : undefined;
+    const view = period?.profitBreakdowns.find((item) => item.id === "regional-operating-profit");
+    const graph = prepareProfitGraph(view!, period!.incomeStatement.revenue);
+    const corporate = graph.nodes.find((node) => node.name.startsWith("Corporate"));
+    expect(corporate?.category).toBe("reconciliation");
+    expect(corporate?.signedAmount).toBeLessThan(0);
+    expect(graph.links.some((link) => link.source === "Positive profit contributions" && link.target === corporate?.name)).toBe(true);
+    expect(view?.consolidatedProfit).toBe(period?.incomeStatement.operatingIncome);
+  });
+
+  it("marks Tesla's derived services gross profit", () => {
+    const tesla = getCompany("tesla");
+    const period = tesla ? periodFor(tesla, 2025) : undefined;
+    const view = period?.profitBreakdowns.find((item) => item.id === "category-gross-profit");
+    const graph = prepareProfitGraph(view!, period!.incomeStatement.revenue);
+    expect(graph.nodes.find((node) => node.name === "Services and other")?.profitStatus).toBe("derived");
+    expect(view?.profitMetric).toBe("grossProfit");
+  });
+});
+
 describe("query", () => {
   it("drops an unknown company and an unknown mode", () => {
     const params = new URLSearchParams("year=1999&mode=nope&detail=full");
@@ -138,6 +179,19 @@ describe("query", () => {
     expect(parsed.value.year).toBeUndefined();
     expect(parsed.value.mode).toBe("absolute");
     expect(parsed.value.detail).toBe("full");
+    expect(parsed.value.chart).toBe("flow");
+  });
+
+  it("drops an unknown chart and an unknown profit breakdown", () => {
+    const company = getCompanies().find((item) => item.id === "apple");
+    const parsed = parseExplorer(new URLSearchParams("chart=both&profit=nope"), company!.id);
+    expect(parsed.invalid).toBe(true);
+    expect(parsed.value.chart).toBe("flow");
+    expect(parsed.value.profit).toBeUndefined();
+    const kept = parseExplorer(new URLSearchParams("chart=profit&profit=products-services-gross-profit"), company!.id);
+    expect(kept.invalid).toBe(false);
+    expect(kept.value.chart).toBe("profit");
+    expect(kept.value.profit).toBe("products-services-gross-profit");
   });
 
   it("rejects a duplicated comparison company", () => {

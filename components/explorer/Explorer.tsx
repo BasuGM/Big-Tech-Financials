@@ -10,7 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { getCompany, latestPeriod, periodFor, periodsAscending, priorPeriod, sourcesFor } from "@/lib/data/selectors";
 import { defaultComparisonYear } from "@/lib/data/selectors";
 import type { Period } from "@/lib/data/schema";
-import { lineOption, stackedBarOption, treemapOption } from "@/lib/charts/options";
+import { lineOption, profitLegend, stackedBarOption, treemapOption } from "@/lib/charts/options";
 import {
   classificationLabel,
   formatExactMillions,
@@ -20,7 +20,7 @@ import {
   formatPeriodEnd,
   formatPerSecond,
 } from "@/lib/finance/format";
-import { normalizeGraph, prepareHistorical } from "@/lib/finance/flow";
+import { normalizeGraph, prepareHistorical, prepareProfitGraph } from "@/lib/finance/flow";
 import {
   concentration,
   margins,
@@ -50,8 +50,15 @@ export function Explorer({ id }: { id: string }) {
   const ratios = margins(period);
   const mode = parsed.value.mode;
   const detail = parsed.value.detail;
+  const chart = parsed.value.chart;
   const historical = prepareHistorical(period, detail === "simplified");
-  const graph = mode === "normalized" ? normalizeGraph(historical, period.incomeStatement.revenue) : historical;
+  const breakdowns = period.profitBreakdowns;
+  const breakdown = breakdowns.find((view) => view.id === parsed.value.profit) ?? breakdowns[0];
+  if (!breakdown) return null;
+  const revenueGraph = mode === "normalized" ? normalizeGraph(historical, period.incomeStatement.revenue) : historical;
+  const profitBase = prepareProfitGraph(breakdown, period.incomeStatement.revenue);
+  const profitGraph = mode === "normalized" ? normalizeGraph(profitBase, period.incomeStatement.revenue) : profitBase;
+  const graph = chart === "profit" ? profitGraph : revenueGraph;
   const income = period.incomeStatement;
   const positiveItems = period.revenueBreakdown.items.filter((item) => item.amount > 0);
   const signed = signedRevenueItems(period);
@@ -68,16 +75,37 @@ export function Explorer({ id }: { id: string }) {
     ["sources", "Sources"],
   ];
 
-  function update(patch: Partial<typeof parsed.value>) {
+  const update = (patch: Partial<typeof parsed.value>) => {
     const next = { ...parsed.value, year: period.fiscalYear, ...patch };
+    const nextPeriod = periodFor(company, next.year) ?? period;
+    const views = nextPeriod.profitBreakdowns;
+    const chosen = views.some((view) => view.id === next.profit) ? next.profit : undefined;
     write(
       toQuery({
         year: next.year,
         mode: next.mode === "absolute" ? undefined : next.mode,
         detail: next.detail === "full" ? undefined : next.detail,
+        chart: next.chart === "flow" ? undefined : next.chart,
+        profit: next.chart === "profit" && chosen && chosen !== views[0]?.id ? chosen : undefined,
       }),
     );
-  }
+  };
+
+  const metricTitle = breakdown.profitMetric === "grossProfit" ? "Gross profit" : "Operating profit";
+  const metricPhrase = breakdown.profitMetric === "grossProfit" ? "gross profit" : "operating profit";
+  const chartHeight = compact ? 460 : 600;
+  const exportTitle =
+    chart === "profit"
+      ? `${company.name} ${formatFiscal(period.fiscalYear)} · ${metricTitle} · ${classificationLabel(breakdown.classification)} · ended ${formatPeriodEnd(period.periodEnd)} · ${mode === "normalized" ? "per $100 of revenue" : "USD"}`
+      : `${company.name} ${formatFiscal(period.fiscalYear)} · ended ${formatPeriodEnd(period.periodEnd)} · ${mode === "normalized" ? "per $100 of revenue" : "USD"}`;
+  const anatomyCopy =
+    chart === "profit"
+      ? breakdown.profitMetric === "grossProfit"
+        ? "Gross profit comes before operating expenses. A signed share of this profit is not the same as profit per $100 of revenue."
+        : "Operating profit comes after operating expenses, before interest and tax. A signed share of this profit is not profit per $100 of revenue."
+      : mode === "normalized"
+        ? "Each flow is the original amount divided by consolidated revenue, times 100. Other income can push inflows above $100."
+        : "Thickness is proportional inside this diagram. Do not add every flow together. Subtotals would be counted twice.";
 
   return (
     <div className="shell py-10 md:py-14">
@@ -148,33 +176,82 @@ export function Explorer({ id }: { id: string }) {
 
       <section id="flow" className="anchor pt-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div className="max-w-[42rem]">
             <h2 className="section-title">Financial anatomy</h2>
-            <p className="mt-3 max-w-[42rem] text-sm leading-6 text-body">
-              {mode === "normalized"
-                ? "Each flow is the original amount divided by consolidated revenue, times 100. Income that does not come from revenue can push the inflows above $100."
-                : "Thickness is proportional inside this diagram. Do not add every flow together. Subtotals would be counted twice."}
-            </p>
+            <p className="mt-3 min-h-[4.5rem] text-sm leading-6 text-body">{anatomyCopy}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Pill pressed={mode === "absolute"} onClick={() => update({ mode: "absolute" })}>Absolute</Pill>
-            <Pill pressed={mode === "normalized"} onClick={() => update({ mode: "normalized" })}>Per $100</Pill>
-            <Pill pressed={detail === "full"} onClick={() => update({ detail: "full" })}>Detail</Pill>
-            <Pill pressed={detail === "simplified"} onClick={() => update({ detail: "simplified" })}>Simplified</Pill>
-          </div>
+          <SegmentedControl
+            label="Financial anatomy chart"
+            value={chart}
+            onChange={(next) => update({ chart: next })}
+            options={[
+              { value: "flow", label: "Revenue Flow" },
+              { value: "profit", label: "Profit Sources" },
+            ]}
+          />
         </div>
-        <div className="mt-6 rounded-[8px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
+        <div className="mt-6 min-w-0 rounded-[8px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
+          <div className="mb-4 flex h-11 min-w-0 items-center justify-between gap-3 overflow-x-auto">
+            <div className="flex h-11 shrink-0 items-center gap-2">
+              {chart === "profit" ? (
+                <>
+                  <span
+                    className={`inline-flex h-9 items-center rounded-full px-3 text-sm font-bold whitespace-nowrap ${
+                      breakdown.profitMetric === "grossProfit" ? "bg-surface text-heading" : "bg-secondary text-heading"
+                    }`}
+                  >
+                    {metricTitle}
+                  </span>
+                  {breakdowns.length > 1 ? (
+                    <SelectField
+                      label="Profit classification"
+                      value={breakdown.id}
+                      onValueChange={(next) => update({ profit: next })}
+                      className="h-11 max-w-[15rem] md:max-w-[22rem]"
+                      options={breakdowns.map((view) => ({ value: view.id, label: view.label }))}
+                    />
+                  ) : (
+                    <span className="text-sm whitespace-nowrap text-body">{sentenceCase(classificationLabel(breakdown.classification))}</span>
+                  )}
+                </>
+              ) : (
+                <>
+                  <Pill pressed={detail === "full"} onClick={() => update({ detail: "full" })}>Detail</Pill>
+                  <Pill pressed={detail === "simplified"} onClick={() => update({ detail: "simplified" })}>Simplified</Pill>
+                </>
+              )}
+            </div>
+            <div className="flex shrink-0 gap-2">
+              <Pill pressed={mode === "absolute"} onClick={() => update({ mode: "absolute" })}>Absolute</Pill>
+              <Pill pressed={mode === "normalized"} onClick={() => update({ mode: "normalized" })}>Per $100</Pill>
+            </div>
+          </div>
           <SankeyPanel
             graph={graph}
             revenue={mode === "normalized" ? 100 : income.revenue}
             mode={mode}
-            height={compact ? 460 : 600}
-            label={`${company.name} ${formatFiscal(period.fiscalYear)} Sankey`}
-            exportTitle={`${company.name} ${formatFiscal(period.fiscalYear)} · ended ${formatPeriodEnd(period.periodEnd)} · ${mode === "normalized" ? "per $100 of revenue" : "USD"}`}
+            height={chartHeight}
+            label={
+              chart === "profit"
+                ? `${company.name} ${formatFiscal(period.fiscalYear)} ${metricPhrase} Sankey`
+                : `${company.name} ${formatFiscal(period.fiscalYear)} revenue flow Sankey`
+            }
+            exportTitle={exportTitle}
             showExport
             showNodes
             allowFullscreen
+            legend={chart === "profit" ? profitLegend(graph.nodes.map((node) => node.category)) : undefined}
+            profitMetricLabel={chart === "profit" ? metricPhrase : undefined}
           />
+          {chart === "profit" && breakdown.notes.length > 0 ? (
+            <ul className="mt-4 max-w-[46rem] space-y-2 border-t border-line pt-4">
+              {breakdown.notes.map((note) => (
+                <li key={note} className="text-sm leading-6 text-body">
+                  {note}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </section>
 
@@ -335,6 +412,51 @@ function Metric({ label, value, change, hint }: { label: string; value: string; 
       ) : null}
       {hint ? <dd className="meta mt-2">{hint}</dd> : null}
     </div>
+  );
+}
+
+function sentenceCase(value: string) {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function SegmentedControl({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  value: "flow" | "profit";
+  onChange: (value: "flow" | "profit") => void;
+  options: { value: "flow" | "profit"; label: string }[];
+}) {
+  return (
+    <fieldset className="shrink-0">
+      <legend className="sr-only">{label}</legend>
+      <div className="inline-flex rounded-full bg-surface p-1">
+        {options.map((option) => {
+          const selected = option.value === value;
+          return (
+            <label
+              key={option.value}
+              className={`segment-option relative cursor-pointer rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
+                selected ? "bg-white font-bold text-heading shadow-[var(--shadow-card)]" : "text-body hover:text-heading"
+              }`}
+            >
+              <input
+                type="radio"
+                name={label}
+                value={option.value}
+                checked={selected}
+                onChange={() => onChange(option.value)}
+                className="sr-only outline-none"
+              />
+              {option.label}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
   );
 }
 

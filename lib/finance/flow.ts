@@ -1,4 +1,4 @@
-import type { Period, SankeyLink, SankeyNode } from "@/lib/data/schema";
+import type { Period, ProfitBreakdown, SankeyLink, SankeyNode } from "@/lib/data/schema";
 import { close } from "@/lib/finance/tolerance";
 
 export const FLOW = {
@@ -26,8 +26,24 @@ const STAGE = [
   FLOW.net,
 ] as const;
 
-export type FlowNode = { name: string; category: string; depth: number };
-export type FlowLink = { source: string; target: string; value: number };
+export type FlowNode = {
+  name: string;
+  category: string;
+  depth: number;
+  signedAmount?: number | null;
+  per100?: number | null;
+  signedShare?: number | null;
+  profitStatus?: string | null;
+  contribution?: "business" | "loss" | "reconciliation" | "pool" | "consolidated";
+};
+export type FlowLink = {
+  source: string;
+  target: string;
+  value: number;
+  signedAmount?: number | null;
+  per100?: number | null;
+  signedShare?: number | null;
+};
 export type FlowGraph = { nodes: FlowNode[]; links: FlowLink[] };
 
 const STRUCTURAL = new Set<string>(STAGE);
@@ -75,7 +91,7 @@ export function assignDepths(nodes: SankeyNode[], links: SankeyLink[]): FlowNode
 
 export function orderNodes(nodes: FlowNode[]): FlowNode[] {
   const rank = (node: FlowNode) => {
-    if (node.category === "subtotal" || node.category === "profit") return 0;
+    if (node.category === "subtotal" || node.category === "profit" || node.category === "consolidated") return 0;
     if (node.category === "income") return 1;
     if (node.category === "revenue") return 2;
     return 3;
@@ -98,6 +114,100 @@ export function prepareHistorical(period: Period, simplified: boolean): FlowGrap
     nodes: depthNodes.filter((node) => !hidden.has(node.name)),
     links: links.filter((link) => !hidden.has(link.source) && !hidden.has(link.target)),
   };
+}
+
+export function prepareProfitGraph(breakdown: ProfitBreakdown, revenue: number): FlowGraph {
+  const items = new Map(breakdown.items.map((item) => [item.label, item]));
+  const pool = breakdown.sankey.nodes.find((node) => node.role === "subtotal");
+  const consolidated = breakdown.sankey.nodes.find((node) => node.role === "profit" && !items.has(node.name));
+  const incoming = new Map<string, number>();
+  const outgoing = new Map<string, number>();
+  for (const link of breakdown.sankey.links) {
+    outgoing.set(link.source, (outgoing.get(link.source) ?? 0) + 1);
+    incoming.set(link.target, (incoming.get(link.target) ?? 0) + 1);
+  }
+
+  const perHundred = (amount: number | null) => (amount == null || !(revenue > 0) ? null : (amount / revenue) * 100);
+  const shareOfConsolidated = (amount: number) =>
+    breakdown.consolidatedProfit === 0 ? null : (amount / breakdown.consolidatedProfit) * 100;
+
+  function describe(name: string) {
+    const item = items.get(name);
+    if (item) {
+      return {
+        signedAmount: item.profit,
+        per100: perHundred(item.profit),
+        signedShare: item.signedShareOfConsolidatedProfitPct,
+        profitStatus: item.profitStatus,
+      };
+    }
+    if (consolidated && name === consolidated.name) {
+      return {
+        signedAmount: breakdown.consolidatedProfit,
+        per100: perHundred(breakdown.consolidatedProfit),
+        signedShare: breakdown.consolidatedProfit === 0 ? null : 100,
+        profitStatus: null,
+      };
+    }
+    if (pool && name === pool.name) {
+      return {
+        signedAmount: breakdown.totalPositiveProfit,
+        per100: perHundred(breakdown.totalPositiveProfit),
+        signedShare: shareOfConsolidated(breakdown.totalPositiveProfit),
+        profitStatus: null,
+      };
+    }
+    return { signedAmount: null, per100: null, signedShare: null, profitStatus: null };
+  }
+
+  function contribution(node: ProfitBreakdown["sankey"]["nodes"][number]): FlowNode["contribution"] {
+    if (node.role === "subtotal") return "pool";
+    if (node.role === "reconciliation") return "reconciliation";
+    if (node.role === "loss") return "loss";
+    if (node.role === "profit" && !items.has(node.name)) return "consolidated";
+    const item = items.get(node.name);
+    if (item?.isReconciliation) return "reconciliation";
+    if (item && item.profit < 0) return "loss";
+    return "business";
+  }
+
+  function categoryFor(kind: FlowNode["contribution"]) {
+    if (kind === "pool") return "subtotal";
+    if (kind === "consolidated") return "consolidated";
+    if (kind === "loss") return "loss";
+    if (kind === "reconciliation") return "reconciliation";
+    return "profit";
+  }
+
+  const nodes: FlowNode[] = breakdown.sankey.nodes.map((node) => {
+    const kind = contribution(node);
+    const info = describe(node.name);
+    const inn = incoming.get(node.name) ?? 0;
+    const out = outgoing.get(node.name) ?? 0;
+    const depth = inn === 0 && out > 0 ? 0 : inn > 0 && out > 0 ? 1 : 2;
+    return { name: node.name, category: categoryFor(kind), depth, contribution: kind, ...info };
+  });
+
+  const links: FlowLink[] = breakdown.sankey.links.map((link) => {
+    const named = items.has(link.source)
+      ? link.source
+      : items.has(link.target)
+        ? link.target
+        : link.target === consolidated?.name || link.source === consolidated?.name
+          ? consolidated?.name
+          : pool?.name;
+    const info = named ? describe(named) : describe("");
+    return {
+      source: link.source,
+      target: link.target,
+      value: link.value,
+      signedAmount: info.signedAmount,
+      per100: info.per100,
+      signedShare: info.signedShare,
+    };
+  });
+
+  return { nodes: orderNodes(nodes), links };
 }
 
 export function normalizeGraph(graph: FlowGraph, revenue: number): FlowGraph {

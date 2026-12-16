@@ -67,7 +67,10 @@ export function formatFiscal(year: number) {
 export function classificationLabel(classification: string) {
   const known: Record<string, string> = {
     product_and_service_categories: "product and service categories",
+    product_and_service_groups: "product and service groups",
     operating_segments: "operating segments",
+    reportable_segments: "reportable segments",
+    geographic_reportable_segments: "geographic reportable segments",
     segments_with_hedging_adjustment: "segments with a hedging adjustment",
     sales_categories: "sales categories",
     end_markets: "end markets",

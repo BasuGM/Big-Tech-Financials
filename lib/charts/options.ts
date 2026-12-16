@@ -1,14 +1,27 @@
 import type { EChartsCoreOption } from "echarts/core";
 import { SANKEY_NODE_GAP } from "@/lib/charts/scale";
-import type { FlowGraph } from "@/lib/finance/flow";
+import type { FlowGraph, FlowNode } from "@/lib/finance/flow";
 import { formatMillions, formatPer100, formatPercent } from "@/lib/finance/format";
 import { margin } from "@/lib/finance/metrics";
 
 const REVENUE = ["#163a5f", "#1e4e7a", "#2c6494", "#3e7aad", "#5b93be", "#7aadc9", "#97c0d6"];
 const EXPENSE = ["#3a4450", "#4e5966", "#5e6a78", "#6e7b89", "#8090a0", "#94a3b3"];
 
+const PROFIT_SWATCHES = [
+  { category: "profit", label: "Contribution", color: "#1f7a4d" },
+  { category: "consolidated", label: "Consolidated profit", color: "#143d28" },
+  { category: "loss", label: "Loss", color: "#9a3412" },
+  { category: "reconciliation", label: "Reconciliation", color: "#6b5a45" },
+] as const;
+
+export function profitLegend(categories: string[]) {
+  const present = new Set(categories);
+  return PROFIT_SWATCHES.filter((item) => present.has(item.category)).map(({ label, color }) => ({ label, color }));
+}
+
 export function categoryColor(category: string, name: string, index: number) {
-  if (category === "profit") return "#1f7a4d";
+  const swatch = PROFIT_SWATCHES.find((item) => item.category === category);
+  if (swatch) return swatch.color;
   if (category === "income") return "#0f6e6b";
   if (category === "subtotal") return "#243140";
   if (category === "revenue") return REVENUE[index % REVENUE.length];
@@ -18,12 +31,33 @@ export function categoryColor(category: string, name: string, index: number) {
 
 const NODE_GAP = SANKEY_NODE_GAP;
 
+function profitReading(node: FlowNode | undefined, metric: string, fallback: number, normalized: boolean, revenue: number) {
+  const dollars = formatMillions(node?.signedAmount ?? (normalized ? null : fallback));
+  const per100 = node?.per100 ?? (normalized ? fallback : margin(fallback, revenue));
+  const share = node?.signedShare == null ? "" : `<br/>${formatPercent(node.signedShare)} of consolidated ${metric}`;
+  return `<b class="nums">${dollars}</b><br/>${formatPer100(per100)} per $100 of revenue${share}`;
+}
+
+function profitEndpoint(graph: FlowGraph, source?: string, target?: string) {
+  const byName = new Map(graph.nodes.map((node) => [node.name, node]));
+  const sourceNode = source ? byName.get(source) : undefined;
+  const targetNode = target ? byName.get(target) : undefined;
+  const item = (node: FlowNode | undefined) =>
+    node?.contribution === "business" || node?.contribution === "loss" || node?.contribution === "reconciliation";
+  if (item(sourceNode)) return sourceNode;
+  if (item(targetNode)) return targetNode;
+  if (targetNode?.contribution === "consolidated") return targetNode;
+  if (sourceNode?.contribution === "consolidated") return sourceNode;
+  return targetNode ?? sourceNode;
+}
+
 export function sankeyOption(graph: FlowGraph, args: {
   revenue: number;
   mode: "absolute" | "normalized";
   compact: boolean;
   plotHeight: number;
   title?: string;
+  profitMetricLabel?: string;
 }): EChartsCoreOption {
   const revenueNames = graph.nodes.filter((node) => node.category === "revenue").map((node) => node.name);
   const expenseNames = graph.nodes.filter((node) => node.category === "expense").map((node) => node.name);
@@ -60,6 +94,17 @@ export function sankeyOption(graph: FlowGraph, args: {
           data?: { source?: string; target?: string; value?: number; name?: string };
           value?: number;
         };
+        if (args.profitMetricLabel) {
+          const normalized = args.mode === "normalized";
+          if (row.dataType === "edge") {
+            const value = Number(row.data?.value ?? row.value ?? 0);
+            const node = profitEndpoint(graph, row.data?.source, row.data?.target);
+            return `${row.data?.source} → ${row.data?.target}<br/>${profitReading(node, args.profitMetricLabel, value, normalized, args.revenue)}`;
+          }
+          const value = Number(row.value ?? 0);
+          const node = graph.nodes.find((item) => item.name === row.name);
+          return `${row.name}<br/>${profitReading(node, args.profitMetricLabel, value, normalized, args.revenue)}`;
+        }
         if (row.dataType === "edge") {
           const value = Number(row.data?.value ?? row.value ?? 0);
           return `${row.data?.source} → ${row.data?.target}<br/><b class="nums">${money(value)}</b><br/>${share(value)} of revenue`;

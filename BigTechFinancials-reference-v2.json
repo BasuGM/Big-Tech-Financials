@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "project": "BigTechFinancials",
   "datasetType": "static_reference_seed",
   "compiledOn": "2026-12-16",
@@ -9,7 +9,9 @@
     "companies": 7,
     "annualRecords": 21,
     "quarterlyRecords": 0,
-    "description": "Three comparative annual periods from FY2025 annual filings, except NVIDIA FY2026 filing. Historical reference, not latest available data."
+    "description": "Three comparative annual periods from FY2025 annual filings, except NVIDIA FY2026 filing. Historical reference, not latest available data.",
+    "profitBreakdownViews": 27,
+    "profitCoveredAnnualRecords": 21
   },
   "methodology": {
     "reportedFields": "Income statement amounts and revenue breakdowns transcribed from official comparative annual tables; costs and taxes use positive expense convention, signed adjustments retain sign.",
@@ -19,13 +21,17 @@
       "operatingMarginPct",
       "netMarginPct",
       "Sankey nodes and links",
-      "Tesla costOfRevenue (revenue minus reported gross profit)"
+      "Tesla costOfRevenue (revenue minus reported gross profit)",
+      "profitBreakdowns margins and contribution shares",
+      "profitBreakdowns Sankey nodes and links",
+      "Tesla Services and other gross profit (combined segment gross profit minus automotive gross profit)"
     ],
     "missingData": "null means not included in this reference, not necessarily undisclosed. Never interpret null as zero.",
     "sankey": "All link amounts nonnegative; positive non-operating income and tax benefits enter as separate sources; negative revenue adjustments and losses are outflows. Intermediate nodes conserve flow. Do not sum all links as total revenue.",
     "comparability": "Different fiscal year ends and classifications; display periodEnd and classification. Figures are not latest or calendar-aligned. Net income is consolidated. No estimated product-level profits.",
     "normalization": "For $100 revenue mode divide each link value by incomeStatement.revenue and multiply by 100; independent income sources can exceed the $100 revenue base.",
-    "limitations": "Quarterly data, cash flows, employee counts, geography and additional companies are outside this reference seed. Segment data is included only where transcribed and reconciled. No runtime API required."
+    "limitations": "Quarterly data, cash flows, employee counts, general geographic breakdowns (except Apple reportable regions) and additional companies remain outside scope. No estimated product-level net profits. No runtime API required.",
+    "profitBreakdowns": "Alternative views are not additive. Profit metric is operatingIncome or grossProfit, never segment net income. Positive profit shares use only positive contributions; signed consolidated shares include losses and can exceed 100%. Negative items appear as outflows from a pool of positive profit contributions. Apple and Tesla additions verified against their FY2025 annual filings; other segment figures carried over from the original dataset, checked for arithmetic reconciliation, not independently re-audited."
   },
   "companies": [
     {
@@ -45,7 +51,7 @@
         }
       ],
       "notes": [
-        "Product-category operating profits are not provided here; Apple reports geographic operating segments."
+        "Individual product-category operating profits are not disclosed in this dataset. Geographic operating income and Products versus Services gross profit are available as independent, non-additive views."
       ],
       "periods": [
         {
@@ -102,7 +108,44 @@
               }
             ]
           },
-          "operatingSegments": null,
+          "operatingSegments": [
+            {
+              "label": "Americas",
+              "revenue": 178353,
+              "operatingIncome": 72480,
+              "isReconciliation": false
+            },
+            {
+              "label": "Europe",
+              "revenue": 111032,
+              "operatingIncome": 47739,
+              "isReconciliation": false
+            },
+            {
+              "label": "Greater China",
+              "revenue": 64377,
+              "operatingIncome": 26917,
+              "isReconciliation": false
+            },
+            {
+              "label": "Japan",
+              "revenue": 28703,
+              "operatingIncome": 13955,
+              "isReconciliation": false
+            },
+            {
+              "label": "Rest of Asia Pacific",
+              "revenue": 33696,
+              "operatingIncome": 14586,
+              "isReconciliation": false
+            },
+            {
+              "label": "Corporate (unallocated costs)",
+              "revenue": null,
+              "operatingIncome": -42627,
+              "isReconciliation": true
+            }
+          ],
           "derivedMetrics": {
             "grossMarginPct": 46.9052,
             "operatingMarginPct": 31.9708,
@@ -249,7 +292,245 @@
             "operatingIncomeReconciles": true,
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "regional-operating-profit",
+              "label": "Operating profit by region",
+              "profitMetric": "operatingIncome",
+              "classification": "geographic_reportable_segments",
+              "sourceIds": [
+                "apple-annual"
+              ],
+              "sourceSection": "Note 13 – Segment Information (reportable segment tables)",
+              "items": [
+                {
+                  "label": "Americas",
+                  "revenue": 178353,
+                  "profit": 72480,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 40.638509,
+                  "shareOfPositiveProfitPct": 41.257535,
+                  "signedShareOfConsolidatedProfitPct": 54.475761
+                },
+                {
+                  "label": "Europe",
+                  "revenue": 111032,
+                  "profit": 47739,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 42.995713,
+                  "shareOfPositiveProfitPct": 27.174303,
+                  "signedShareOfConsolidatedProfitPct": 35.880496
+                },
+                {
+                  "label": "Greater China",
+                  "revenue": 64377,
+                  "profit": 26917,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 41.811517,
+                  "shareOfPositiveProfitPct": 15.321869,
+                  "signedShareOfConsolidatedProfitPct": 20.23074
+                },
+                {
+                  "label": "Japan",
+                  "revenue": 28703,
+                  "profit": 13955,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 48.618611,
+                  "shareOfPositiveProfitPct": 7.943556,
+                  "signedShareOfConsolidatedProfitPct": 10.488538
+                },
+                {
+                  "label": "Rest of Asia Pacific",
+                  "revenue": 33696,
+                  "profit": 14586,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 43.287037,
+                  "shareOfPositiveProfitPct": 8.302737,
+                  "signedShareOfConsolidatedProfitPct": 10.962796
+                },
+                {
+                  "label": "Corporate (unallocated costs)",
+                  "revenue": null,
+                  "profit": -42627,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -32.038331
+                }
+              ],
+              "totalPositiveProfit": 175677,
+              "totalLossesAndNegativeAdjustments": 42627,
+              "consolidatedProfit": 133050,
+              "notes": [
+                "Corporate expenses are unallocated. Regional operating income is not product-level profit."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Americas",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Europe",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Greater China",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Japan",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Rest of Asia Pacific",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Corporate (unallocated costs)",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Americas",
+                    "target": "Positive profit contributions",
+                    "value": 72480
+                  },
+                  {
+                    "source": "Europe",
+                    "target": "Positive profit contributions",
+                    "value": 47739
+                  },
+                  {
+                    "source": "Greater China",
+                    "target": "Positive profit contributions",
+                    "value": 26917
+                  },
+                  {
+                    "source": "Japan",
+                    "target": "Positive profit contributions",
+                    "value": 13955
+                  },
+                  {
+                    "source": "Rest of Asia Pacific",
+                    "target": "Positive profit contributions",
+                    "value": 14586
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Corporate (unallocated costs)",
+                    "value": 42627
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 133050
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            },
+            {
+              "id": "products-services-gross-profit",
+              "label": "Gross profit by Products and Services",
+              "profitMetric": "grossProfit",
+              "classification": "product_and_service_groups",
+              "sourceIds": [
+                "apple-annual"
+              ],
+              "sourceSection": "MD&A – Gross Margin",
+              "items": [
+                {
+                  "label": "Products",
+                  "revenue": 307003,
+                  "profit": 112887,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 36.77065,
+                  "shareOfPositiveProfitPct": 57.831159,
+                  "signedShareOfConsolidatedProfitPct": 57.831159
+                },
+                {
+                  "label": "Services",
+                  "revenue": 109158,
+                  "profit": 82314,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 75.408124,
+                  "shareOfPositiveProfitPct": 42.168841,
+                  "signedShareOfConsolidatedProfitPct": 42.168841
+                }
+              ],
+              "totalPositiveProfit": 195201,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 195201,
+              "notes": [
+                "Gross profit excludes operating expenses and tax. This alternative classification overlaps the regional view; never add the two."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Products",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Services",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Products",
+                    "target": "Positive profit contributions",
+                    "value": 112887
+                  },
+                  {
+                    "source": "Services",
+                    "target": "Positive profit contributions",
+                    "value": 82314
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 195201
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2024,
@@ -305,7 +586,44 @@
               }
             ]
           },
-          "operatingSegments": null,
+          "operatingSegments": [
+            {
+              "label": "Americas",
+              "revenue": 167045,
+              "operatingIncome": 67656,
+              "isReconciliation": false
+            },
+            {
+              "label": "Europe",
+              "revenue": 101328,
+              "operatingIncome": 41790,
+              "isReconciliation": false
+            },
+            {
+              "label": "Greater China",
+              "revenue": 66952,
+              "operatingIncome": 27082,
+              "isReconciliation": false
+            },
+            {
+              "label": "Japan",
+              "revenue": 25052,
+              "operatingIncome": 12454,
+              "isReconciliation": false
+            },
+            {
+              "label": "Rest of Asia Pacific",
+              "revenue": 30658,
+              "operatingIncome": 13062,
+              "isReconciliation": false
+            },
+            {
+              "label": "Corporate (unallocated costs)",
+              "revenue": null,
+              "operatingIncome": -38828,
+              "isReconciliation": true
+            }
+          ],
           "derivedMetrics": {
             "grossMarginPct": 46.2063,
             "operatingMarginPct": 31.5102,
@@ -452,7 +770,245 @@
             "operatingIncomeReconciles": true,
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "regional-operating-profit",
+              "label": "Operating profit by region",
+              "profitMetric": "operatingIncome",
+              "classification": "geographic_reportable_segments",
+              "sourceIds": [
+                "apple-annual"
+              ],
+              "sourceSection": "Note 13 – Segment Information (reportable segment tables)",
+              "items": [
+                {
+                  "label": "Americas",
+                  "revenue": 167045,
+                  "profit": 67656,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 40.501661,
+                  "shareOfPositiveProfitPct": 41.751623,
+                  "signedShareOfConsolidatedProfitPct": 54.908453
+                },
+                {
+                  "label": "Europe",
+                  "revenue": 101328,
+                  "profit": 41790,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 41.242302,
+                  "shareOfPositiveProfitPct": 25.789292,
+                  "signedShareOfConsolidatedProfitPct": 33.91605
+                },
+                {
+                  "label": "Greater China",
+                  "revenue": 66952,
+                  "profit": 27082,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 40.449875,
+                  "shareOfPositiveProfitPct": 16.712745,
+                  "signedShareOfConsolidatedProfitPct": 21.979288
+                },
+                {
+                  "label": "Japan",
+                  "revenue": 25052,
+                  "profit": 12454,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 49.712598,
+                  "shareOfPositiveProfitPct": 7.685567,
+                  "signedShareOfConsolidatedProfitPct": 10.107454
+                },
+                {
+                  "label": "Rest of Asia Pacific",
+                  "revenue": 30658,
+                  "profit": 13062,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 42.605519,
+                  "shareOfPositiveProfitPct": 8.060774,
+                  "signedShareOfConsolidatedProfitPct": 10.600896
+                },
+                {
+                  "label": "Corporate (unallocated costs)",
+                  "revenue": null,
+                  "profit": -38828,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -31.512141
+                }
+              ],
+              "totalPositiveProfit": 162044,
+              "totalLossesAndNegativeAdjustments": 38828,
+              "consolidatedProfit": 123216,
+              "notes": [
+                "Corporate expenses are unallocated. Regional operating income is not product-level profit."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Americas",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Europe",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Greater China",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Japan",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Rest of Asia Pacific",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Corporate (unallocated costs)",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Americas",
+                    "target": "Positive profit contributions",
+                    "value": 67656
+                  },
+                  {
+                    "source": "Europe",
+                    "target": "Positive profit contributions",
+                    "value": 41790
+                  },
+                  {
+                    "source": "Greater China",
+                    "target": "Positive profit contributions",
+                    "value": 27082
+                  },
+                  {
+                    "source": "Japan",
+                    "target": "Positive profit contributions",
+                    "value": 12454
+                  },
+                  {
+                    "source": "Rest of Asia Pacific",
+                    "target": "Positive profit contributions",
+                    "value": 13062
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Corporate (unallocated costs)",
+                    "value": 38828
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 123216
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            },
+            {
+              "id": "products-services-gross-profit",
+              "label": "Gross profit by Products and Services",
+              "profitMetric": "grossProfit",
+              "classification": "product_and_service_groups",
+              "sourceIds": [
+                "apple-annual"
+              ],
+              "sourceSection": "MD&A – Gross Margin",
+              "items": [
+                {
+                  "label": "Products",
+                  "revenue": 294866,
+                  "profit": 109633,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 37.180618,
+                  "shareOfPositiveProfitPct": 60.676987,
+                  "signedShareOfConsolidatedProfitPct": 60.676987
+                },
+                {
+                  "label": "Services",
+                  "revenue": 96169,
+                  "profit": 71050,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 73.880356,
+                  "shareOfPositiveProfitPct": 39.323013,
+                  "signedShareOfConsolidatedProfitPct": 39.323013
+                }
+              ],
+              "totalPositiveProfit": 180683,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 180683,
+              "notes": [
+                "Gross profit excludes operating expenses and tax. This alternative classification overlaps the regional view; never add the two."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Products",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Services",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Products",
+                    "target": "Positive profit contributions",
+                    "value": 109633
+                  },
+                  {
+                    "source": "Services",
+                    "target": "Positive profit contributions",
+                    "value": 71050
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 180683
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2023,
@@ -508,7 +1064,44 @@
               }
             ]
           },
-          "operatingSegments": null,
+          "operatingSegments": [
+            {
+              "label": "Americas",
+              "revenue": 162560,
+              "operatingIncome": 60508,
+              "isReconciliation": false
+            },
+            {
+              "label": "Europe",
+              "revenue": 94294,
+              "operatingIncome": 36098,
+              "isReconciliation": false
+            },
+            {
+              "label": "Greater China",
+              "revenue": 72559,
+              "operatingIncome": 30328,
+              "isReconciliation": false
+            },
+            {
+              "label": "Japan",
+              "revenue": 24257,
+              "operatingIncome": 11888,
+              "isReconciliation": false
+            },
+            {
+              "label": "Rest of Asia Pacific",
+              "revenue": 29615,
+              "operatingIncome": 12066,
+              "isReconciliation": false
+            },
+            {
+              "label": "Corporate (unallocated costs)",
+              "revenue": null,
+              "operatingIncome": -36587,
+              "isReconciliation": true
+            }
+          ],
           "derivedMetrics": {
             "grossMarginPct": 44.1311,
             "operatingMarginPct": 29.8214,
@@ -655,7 +1248,245 @@
             "operatingIncomeReconciles": true,
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "regional-operating-profit",
+              "label": "Operating profit by region",
+              "profitMetric": "operatingIncome",
+              "classification": "geographic_reportable_segments",
+              "sourceIds": [
+                "apple-annual"
+              ],
+              "sourceSection": "Note 13 – Segment Information (reportable segment tables)",
+              "items": [
+                {
+                  "label": "Americas",
+                  "revenue": 162560,
+                  "profit": 60508,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 37.221949,
+                  "shareOfPositiveProfitPct": 40.101267,
+                  "signedShareOfConsolidatedProfitPct": 52.93742
+                },
+                {
+                  "label": "Europe",
+                  "revenue": 94294,
+                  "profit": 36098,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 38.282393,
+                  "shareOfPositiveProfitPct": 23.923705,
+                  "signedShareOfConsolidatedProfitPct": 31.581526
+                },
+                {
+                  "label": "Greater China",
+                  "revenue": 72559,
+                  "profit": 30328,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 41.797709,
+                  "shareOfPositiveProfitPct": 20.099677,
+                  "signedShareOfConsolidatedProfitPct": 26.533451
+                },
+                {
+                  "label": "Japan",
+                  "revenue": 24257,
+                  "profit": 11888,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 49.008534,
+                  "shareOfPositiveProfitPct": 7.878691,
+                  "signedShareOfConsolidatedProfitPct": 10.400609
+                },
+                {
+                  "label": "Rest of Asia Pacific",
+                  "revenue": 29615,
+                  "profit": 12066,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 40.742867,
+                  "shareOfPositiveProfitPct": 7.99666,
+                  "signedShareOfConsolidatedProfitPct": 10.556338
+                },
+                {
+                  "label": "Corporate (unallocated costs)",
+                  "revenue": null,
+                  "profit": -36587,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -32.009344
+                }
+              ],
+              "totalPositiveProfit": 150888,
+              "totalLossesAndNegativeAdjustments": 36587,
+              "consolidatedProfit": 114301,
+              "notes": [
+                "Corporate expenses are unallocated. Regional operating income is not product-level profit."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Americas",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Europe",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Greater China",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Japan",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Rest of Asia Pacific",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Corporate (unallocated costs)",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Americas",
+                    "target": "Positive profit contributions",
+                    "value": 60508
+                  },
+                  {
+                    "source": "Europe",
+                    "target": "Positive profit contributions",
+                    "value": 36098
+                  },
+                  {
+                    "source": "Greater China",
+                    "target": "Positive profit contributions",
+                    "value": 30328
+                  },
+                  {
+                    "source": "Japan",
+                    "target": "Positive profit contributions",
+                    "value": 11888
+                  },
+                  {
+                    "source": "Rest of Asia Pacific",
+                    "target": "Positive profit contributions",
+                    "value": 12066
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Corporate (unallocated costs)",
+                    "value": 36587
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 114301
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            },
+            {
+              "id": "products-services-gross-profit",
+              "label": "Gross profit by Products and Services",
+              "profitMetric": "grossProfit",
+              "classification": "product_and_service_groups",
+              "sourceIds": [
+                "apple-annual"
+              ],
+              "sourceSection": "MD&A – Gross Margin",
+              "items": [
+                {
+                  "label": "Products",
+                  "revenue": 298085,
+                  "profit": 108803,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 36.500663,
+                  "shareOfPositiveProfitPct": 64.324142,
+                  "signedShareOfConsolidatedProfitPct": 64.324142
+                },
+                {
+                  "label": "Services",
+                  "revenue": 85200,
+                  "profit": 60345,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 70.827465,
+                  "shareOfPositiveProfitPct": 35.675858,
+                  "signedShareOfConsolidatedProfitPct": 35.675858
+                }
+              ],
+              "totalPositiveProfit": 169148,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 169148,
+              "notes": [
+                "Gross profit excludes operating expenses and tax. This alternative classification overlaps the regional view; never add the two."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Products",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Services",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Products",
+                    "target": "Positive profit contributions",
+                    "value": 108803
+                  },
+                  {
+                    "source": "Services",
+                    "target": "Positive profit contributions",
+                    "value": 60345
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 169148
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -899,7 +1730,110 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "microsoft-annual",
+                "microsoft-income",
+                "microsoft-segments"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Productivity and Business Processes",
+                  "revenue": 120810,
+                  "profit": 69773,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 57.754325,
+                  "shareOfPositiveProfitPct": 54.286226,
+                  "signedShareOfConsolidatedProfitPct": 54.286226
+                },
+                {
+                  "label": "Intelligent Cloud",
+                  "revenue": 106265,
+                  "profit": 44589,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 41.960194,
+                  "shareOfPositiveProfitPct": 34.692052,
+                  "signedShareOfConsolidatedProfitPct": 34.692052
+                },
+                {
+                  "label": "More Personal Computing",
+                  "revenue": 54649,
+                  "profit": 14166,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 25.921792,
+                  "shareOfPositiveProfitPct": 11.021723,
+                  "signedShareOfConsolidatedProfitPct": 11.021723
+                }
+              ],
+              "totalPositiveProfit": 128528,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 128528,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Productivity and Business Processes",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Intelligent Cloud",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "More Personal Computing",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Productivity and Business Processes",
+                    "target": "Positive profit contributions",
+                    "value": 69773
+                  },
+                  {
+                    "source": "Intelligent Cloud",
+                    "target": "Positive profit contributions",
+                    "value": 44589
+                  },
+                  {
+                    "source": "More Personal Computing",
+                    "target": "Positive profit contributions",
+                    "value": 14166
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 128528
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2024,
@@ -1111,7 +2045,110 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "microsoft-annual",
+                "microsoft-income",
+                "microsoft-segments"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Productivity and Business Processes",
+                  "revenue": 106820,
+                  "profit": 59661,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 55.8519,
+                  "shareOfPositiveProfitPct": 54.51829,
+                  "signedShareOfConsolidatedProfitPct": 54.51829
+                },
+                {
+                  "label": "Intelligent Cloud",
+                  "revenue": 87464,
+                  "profit": 37813,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 43.232644,
+                  "shareOfPositiveProfitPct": 34.553562,
+                  "signedShareOfConsolidatedProfitPct": 34.553562
+                },
+                {
+                  "label": "More Personal Computing",
+                  "revenue": 50838,
+                  "profit": 11959,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 23.523742,
+                  "shareOfPositiveProfitPct": 10.928148,
+                  "signedShareOfConsolidatedProfitPct": 10.928148
+                }
+              ],
+              "totalPositiveProfit": 109433,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 109433,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Productivity and Business Processes",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Intelligent Cloud",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "More Personal Computing",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Productivity and Business Processes",
+                    "target": "Positive profit contributions",
+                    "value": 59661
+                  },
+                  {
+                    "source": "Intelligent Cloud",
+                    "target": "Positive profit contributions",
+                    "value": 37813
+                  },
+                  {
+                    "source": "More Personal Computing",
+                    "target": "Positive profit contributions",
+                    "value": 11959
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 109433
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2023,
@@ -1323,7 +2360,110 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "microsoft-annual",
+                "microsoft-income",
+                "microsoft-segments"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Productivity and Business Processes",
+                  "revenue": 94151,
+                  "profit": 50074,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 53.184778,
+                  "shareOfPositiveProfitPct": 56.56609,
+                  "signedShareOfConsolidatedProfitPct": 56.56609
+                },
+                {
+                  "label": "Intelligent Cloud",
+                  "revenue": 72944,
+                  "profit": 28411,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 38.949057,
+                  "shareOfPositiveProfitPct": 32.094484,
+                  "signedShareOfConsolidatedProfitPct": 32.094484
+                },
+                {
+                  "label": "More Personal Computing",
+                  "revenue": 44820,
+                  "profit": 10038,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 22.396252,
+                  "shareOfPositiveProfitPct": 11.339426,
+                  "signedShareOfConsolidatedProfitPct": 11.339426
+                }
+              ],
+              "totalPositiveProfit": 88523,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 88523,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Productivity and Business Processes",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Intelligent Cloud",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "More Personal Computing",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Productivity and Business Processes",
+                    "target": "Positive profit contributions",
+                    "value": 50074
+                  },
+                  {
+                    "source": "Intelligent Cloud",
+                    "target": "Positive profit contributions",
+                    "value": 28411
+                  },
+                  {
+                    "source": "More Personal Computing",
+                    "target": "Positive profit contributions",
+                    "value": 10038
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 88523
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -1583,7 +2723,127 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "alphabet-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Google Services",
+                  "revenue": 342721,
+                  "profit": 139404,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 40.675652,
+                  "shareOfPositiveProfitPct": 90.927117,
+                  "signedShareOfConsolidatedProfitPct": 108.032455
+                },
+                {
+                  "label": "Google Cloud",
+                  "revenue": 58705,
+                  "profit": 13910,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 23.694745,
+                  "shareOfPositiveProfitPct": 9.072883,
+                  "signedShareOfConsolidatedProfitPct": 10.779687
+                },
+                {
+                  "label": "Other Bets",
+                  "revenue": 1537,
+                  "profit": -7515,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": -488.939493,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -5.823821
+                },
+                {
+                  "label": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                  "revenue": -127,
+                  "profit": -16760,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -12.988321
+                }
+              ],
+              "totalPositiveProfit": 153314,
+              "totalLossesAndNegativeAdjustments": 24275,
+              "consolidatedProfit": 129039,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Google Services",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Google Cloud",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Other Bets",
+                    "role": "loss"
+                  },
+                  {
+                    "name": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Google Services",
+                    "target": "Positive profit contributions",
+                    "value": 139404
+                  },
+                  {
+                    "source": "Google Cloud",
+                    "target": "Positive profit contributions",
+                    "value": 13910
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Other Bets",
+                    "value": 7515
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                    "value": 16760
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 129039
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2024,
@@ -1812,7 +3072,127 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "alphabet-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Google Services",
+                  "revenue": 304930,
+                  "profit": 121263,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 39.767488,
+                  "shareOfPositiveProfitPct": 95.20157,
+                  "signedShareOfConsolidatedProfitPct": 107.894831
+                },
+                {
+                  "label": "Google Cloud",
+                  "revenue": 43229,
+                  "profit": 6112,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 14.138657,
+                  "shareOfPositiveProfitPct": 4.79843,
+                  "signedShareOfConsolidatedProfitPct": 5.438206
+                },
+                {
+                  "label": "Other Bets",
+                  "revenue": 1648,
+                  "profit": -4444,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": -269.660194,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -3.954088
+                },
+                {
+                  "label": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                  "revenue": 211,
+                  "profit": -10541,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -9.378948
+                }
+              ],
+              "totalPositiveProfit": 127375,
+              "totalLossesAndNegativeAdjustments": 14985,
+              "consolidatedProfit": 112390,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Google Services",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Google Cloud",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Other Bets",
+                    "role": "loss"
+                  },
+                  {
+                    "name": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Google Services",
+                    "target": "Positive profit contributions",
+                    "value": 121263
+                  },
+                  {
+                    "source": "Google Cloud",
+                    "target": "Positive profit contributions",
+                    "value": 6112
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Other Bets",
+                    "value": 4444
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                    "value": 10541
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 112390
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2023,
@@ -2041,7 +3421,127 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "alphabet-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Google Services",
+                  "revenue": 272543,
+                  "profit": 95858,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 35.171698,
+                  "shareOfPositiveProfitPct": 98.241335,
+                  "signedShareOfConsolidatedProfitPct": 113.72
+                },
+                {
+                  "label": "Google Cloud",
+                  "revenue": 33088,
+                  "profit": 1716,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 5.18617,
+                  "shareOfPositiveProfitPct": 1.758665,
+                  "signedShareOfConsolidatedProfitPct": 2.035756
+                },
+                {
+                  "label": "Other Bets",
+                  "revenue": 1527,
+                  "profit": -4095,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": -268.172888,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -4.858055
+                },
+                {
+                  "label": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                  "revenue": 236,
+                  "profit": -9186,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -10.897702
+                }
+              ],
+              "totalPositiveProfit": 97574,
+              "totalLossesAndNegativeAdjustments": 13281,
+              "consolidatedProfit": 84293,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Google Services",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Google Cloud",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Other Bets",
+                    "role": "loss"
+                  },
+                  {
+                    "name": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Google Services",
+                    "target": "Positive profit contributions",
+                    "value": 95858
+                  },
+                  {
+                    "source": "Google Cloud",
+                    "target": "Positive profit contributions",
+                    "value": 1716
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Other Bets",
+                    "value": 4095
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+                    "value": 9186
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 84293
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -2369,7 +3869,108 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "amazon-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "North America",
+                  "revenue": 426305,
+                  "profit": 29619,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 6.947843,
+                  "shareOfPositiveProfitPct": 37.035324,
+                  "signedShareOfConsolidatedProfitPct": 37.035324
+                },
+                {
+                  "label": "International",
+                  "revenue": 161894,
+                  "profit": 4750,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 2.934019,
+                  "shareOfPositiveProfitPct": 5.939356,
+                  "signedShareOfConsolidatedProfitPct": 5.939356
+                },
+                {
+                  "label": "AWS",
+                  "revenue": 128725,
+                  "profit": 45606,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 35.429015,
+                  "shareOfPositiveProfitPct": 57.02532,
+                  "signedShareOfConsolidatedProfitPct": 57.02532
+                }
+              ],
+              "totalPositiveProfit": 79975,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 79975,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "North America",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "International",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "AWS",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "North America",
+                    "target": "Positive profit contributions",
+                    "value": 29619
+                  },
+                  {
+                    "source": "International",
+                    "target": "Positive profit contributions",
+                    "value": 4750
+                  },
+                  {
+                    "source": "AWS",
+                    "target": "Positive profit contributions",
+                    "value": 45606
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 79975
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2024,
@@ -2675,7 +4276,108 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "amazon-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "North America",
+                  "revenue": 387497,
+                  "profit": 24967,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 6.443147,
+                  "shareOfPositiveProfitPct": 36.398758,
+                  "signedShareOfConsolidatedProfitPct": 36.398758
+                },
+                {
+                  "label": "International",
+                  "revenue": 142906,
+                  "profit": 3792,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 2.653493,
+                  "shareOfPositiveProfitPct": 5.528261,
+                  "signedShareOfConsolidatedProfitPct": 5.528261
+                },
+                {
+                  "label": "AWS",
+                  "revenue": 107556,
+                  "profit": 39834,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 37.035591,
+                  "shareOfPositiveProfitPct": 58.072981,
+                  "signedShareOfConsolidatedProfitPct": 58.072981
+                }
+              ],
+              "totalPositiveProfit": 68593,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 68593,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "North America",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "International",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "AWS",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "North America",
+                    "target": "Positive profit contributions",
+                    "value": 24967
+                  },
+                  {
+                    "source": "International",
+                    "target": "Positive profit contributions",
+                    "value": 3792
+                  },
+                  {
+                    "source": "AWS",
+                    "target": "Positive profit contributions",
+                    "value": 39834
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 68593
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2023,
@@ -2981,7 +4683,108 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "amazon-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "North America",
+                  "revenue": 352828,
+                  "profit": 14877,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 4.216502,
+                  "shareOfPositiveProfitPct": 37.655665,
+                  "signedShareOfConsolidatedProfitPct": 40.369586
+                },
+                {
+                  "label": "International",
+                  "revenue": 131200,
+                  "profit": -2656,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": -2.02439,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -7.207207
+                },
+                {
+                  "label": "AWS",
+                  "revenue": 90757,
+                  "profit": 24631,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 27.139504,
+                  "shareOfPositiveProfitPct": 62.344335,
+                  "signedShareOfConsolidatedProfitPct": 66.837621
+                }
+              ],
+              "totalPositiveProfit": 39508,
+              "totalLossesAndNegativeAdjustments": 2656,
+              "consolidatedProfit": 36852,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "North America",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "International",
+                    "role": "loss"
+                  },
+                  {
+                    "name": "AWS",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "North America",
+                    "target": "Positive profit contributions",
+                    "value": 14877
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "International",
+                    "value": 2656
+                  },
+                  {
+                    "source": "AWS",
+                    "target": "Positive profit contributions",
+                    "value": 24631
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 36852
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -3192,7 +4995,89 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "meta-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Family of Apps",
+                  "revenue": 198759,
+                  "profit": 102469,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 51.554395,
+                  "shareOfPositiveProfitPct": 100.0,
+                  "signedShareOfConsolidatedProfitPct": 123.047457
+                },
+                {
+                  "label": "Reality Labs",
+                  "revenue": 2207,
+                  "profit": -19193,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": -869.642048,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -23.047457
+                }
+              ],
+              "totalPositiveProfit": 102469,
+              "totalLossesAndNegativeAdjustments": 19193,
+              "consolidatedProfit": 83276,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Family of Apps",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Reality Labs",
+                    "role": "loss"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Family of Apps",
+                    "target": "Positive profit contributions",
+                    "value": 102469
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Reality Labs",
+                    "value": 19193
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 83276
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2024,
@@ -3383,7 +5268,89 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "meta-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Family of Apps",
+                  "revenue": 162355,
+                  "profit": 87109,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 53.653414,
+                  "shareOfPositiveProfitPct": 100.0,
+                  "signedShareOfConsolidatedProfitPct": 125.553474
+                },
+                {
+                  "label": "Reality Labs",
+                  "revenue": 2146,
+                  "profit": -17729,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": -826.141659,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -25.553474
+                }
+              ],
+              "totalPositiveProfit": 87109,
+              "totalLossesAndNegativeAdjustments": 17729,
+              "consolidatedProfit": 69380,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Family of Apps",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Reality Labs",
+                    "role": "loss"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Family of Apps",
+                    "target": "Positive profit contributions",
+                    "value": 87109
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Reality Labs",
+                    "value": 17729
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 69380
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2023,
@@ -3574,7 +5541,89 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "meta-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Family of Apps",
+                  "revenue": 133006,
+                  "profit": 62871,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 47.269296,
+                  "shareOfPositiveProfitPct": 100.0,
+                  "signedShareOfConsolidatedProfitPct": 134.480546
+                },
+                {
+                  "label": "Reality Labs",
+                  "revenue": 1896,
+                  "profit": -16120,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": -850.21097,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -34.480546
+                }
+              ],
+              "totalPositiveProfit": 62871,
+              "totalLossesAndNegativeAdjustments": 16120,
+              "consolidatedProfit": 46751,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Family of Apps",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Reality Labs",
+                    "role": "loss"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Family of Apps",
+                    "target": "Positive profit contributions",
+                    "value": 62871
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Reality Labs",
+                    "value": 16120
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 46751
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -3819,7 +5868,108 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "nvidia-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Compute & Networking",
+                  "revenue": 193479,
+                  "profit": 130141,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 67.263631,
+                  "shareOfPositiveProfitPct": 93.426994,
+                  "signedShareOfConsolidatedProfitPct": 99.811331
+                },
+                {
+                  "label": "Graphics",
+                  "revenue": 22459,
+                  "profit": 9156,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 40.767621,
+                  "shareOfPositiveProfitPct": 6.573006,
+                  "signedShareOfConsolidatedProfitPct": 7.022172
+                },
+                {
+                  "label": "Unallocated corporate expenses",
+                  "revenue": null,
+                  "profit": -8910,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -6.833503
+                }
+              ],
+              "totalPositiveProfit": 139297,
+              "totalLossesAndNegativeAdjustments": 8910,
+              "consolidatedProfit": 130387,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Compute & Networking",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Graphics",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Unallocated corporate expenses",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Compute & Networking",
+                    "target": "Positive profit contributions",
+                    "value": 130141
+                  },
+                  {
+                    "source": "Graphics",
+                    "target": "Positive profit contributions",
+                    "value": 9156
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Unallocated corporate expenses",
+                    "value": 8910
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 130387
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2025,
@@ -4042,7 +6192,108 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "nvidia-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Compute & Networking",
+                  "revenue": 116193,
+                  "profit": 82875,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 71.325295,
+                  "shareOfPositiveProfitPct": 94.218963,
+                  "signedShareOfConsolidatedProfitPct": 101.745792
+                },
+                {
+                  "label": "Graphics",
+                  "revenue": 14304,
+                  "profit": 5085,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 35.549497,
+                  "shareOfPositiveProfitPct": 5.781037,
+                  "signedShareOfConsolidatedProfitPct": 6.242864
+                },
+                {
+                  "label": "Unallocated corporate expenses",
+                  "revenue": null,
+                  "profit": -6507,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -7.988656
+                }
+              ],
+              "totalPositiveProfit": 87960,
+              "totalLossesAndNegativeAdjustments": 6507,
+              "consolidatedProfit": 81453,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Compute & Networking",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Graphics",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Unallocated corporate expenses",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Compute & Networking",
+                    "target": "Positive profit contributions",
+                    "value": 82875
+                  },
+                  {
+                    "source": "Graphics",
+                    "target": "Positive profit contributions",
+                    "value": 5085
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Unallocated corporate expenses",
+                    "value": 6507
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 81453
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2024,
@@ -4265,7 +6516,108 @@
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true,
             "segmentsReconcile": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-operating-profit",
+              "label": "Operating profit by reportable segment",
+              "profitMetric": "operatingIncome",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "nvidia-annual"
+              ],
+              "sourceSection": "Segment information (existing reference dataset)",
+              "items": [
+                {
+                  "label": "Compute & Networking",
+                  "revenue": 47405,
+                  "profit": 32016,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 67.53718,
+                  "shareOfPositiveProfitPct": 84.559717,
+                  "signedShareOfConsolidatedProfitPct": 97.10057
+                },
+                {
+                  "label": "Graphics",
+                  "revenue": 13517,
+                  "profit": 5846,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 43.249242,
+                  "shareOfPositiveProfitPct": 15.440283,
+                  "signedShareOfConsolidatedProfitPct": 17.730195
+                },
+                {
+                  "label": "Unallocated corporate expenses",
+                  "revenue": null,
+                  "profit": -4890,
+                  "isReconciliation": true,
+                  "profitStatus": "reported",
+                  "marginPct": null,
+                  "shareOfPositiveProfitPct": null,
+                  "signedShareOfConsolidatedProfitPct": -14.830765
+                }
+              ],
+              "totalPositiveProfit": 37862,
+              "totalLossesAndNegativeAdjustments": 4890,
+              "consolidatedProfit": 32972,
+              "notes": [
+                "Negative operating income and unallocated adjustments reduce consolidated operating profit. Segment net profit is not available."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated operating income",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Compute & Networking",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Graphics",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Unallocated corporate expenses",
+                    "role": "reconciliation"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Compute & Networking",
+                    "target": "Positive profit contributions",
+                    "value": 32016
+                  },
+                  {
+                    "source": "Graphics",
+                    "target": "Positive profit contributions",
+                    "value": 5846
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Unallocated corporate expenses",
+                    "value": 4890
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated operating income",
+                    "value": 32972
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         }
       ]
     },
@@ -4286,7 +6638,8 @@
         }
       ],
       "notes": [
-        "Net income is consolidated, before allocation to noncontrolling interests. Parent-attributable net income is separately stored."
+        "Net income is consolidated, before allocation to noncontrolling interests. Parent-attributable net income is separately stored.",
+        "Segment profitability is measured at gross profit, not operating income. Services and other gross profit in the detailed category view is calculated by subtraction."
       ],
       "periods": [
         {
@@ -4477,7 +6830,188 @@
             "operatingIncomeReconciles": true,
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-gross-profit",
+              "label": "Gross profit by reportable segment",
+              "profitMetric": "grossProfit",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "tesla-annual"
+              ],
+              "sourceSection": "MD&A – Cost of Revenues and Gross Margin; Segment Reporting",
+              "items": [
+                {
+                  "label": "Automotive & Services and Other",
+                  "revenue": 82056,
+                  "profit": 13292,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 16.198694,
+                  "shareOfPositiveProfitPct": 77.758278,
+                  "signedShareOfConsolidatedProfitPct": 77.758278
+                },
+                {
+                  "label": "Energy generation and storage",
+                  "revenue": 12771,
+                  "profit": 3802,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 29.770574,
+                  "shareOfPositiveProfitPct": 22.241722,
+                  "signedShareOfConsolidatedProfitPct": 22.241722
+                }
+              ],
+              "totalPositiveProfit": 17094,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 17094,
+              "notes": [
+                "Tesla reports segment gross profit, not segment operating or net income."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Automotive & Services and Other",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Energy generation and storage",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Automotive & Services and Other",
+                    "target": "Positive profit contributions",
+                    "value": 13292
+                  },
+                  {
+                    "source": "Energy generation and storage",
+                    "target": "Positive profit contributions",
+                    "value": 3802
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 17094
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            },
+            {
+              "id": "category-gross-profit",
+              "label": "Gross profit by revenue category",
+              "profitMetric": "grossProfit",
+              "classification": "revenue_categories",
+              "sourceIds": [
+                "tesla-annual"
+              ],
+              "sourceSection": "MD&A – Cost of Revenues and Gross Margin",
+              "items": [
+                {
+                  "label": "Automotive",
+                  "revenue": 69526,
+                  "profit": 12361,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 17.77896,
+                  "shareOfPositiveProfitPct": 72.311922,
+                  "signedShareOfConsolidatedProfitPct": 72.311922
+                },
+                {
+                  "label": "Energy generation and storage",
+                  "revenue": 12771,
+                  "profit": 3802,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 29.770574,
+                  "shareOfPositiveProfitPct": 22.241722,
+                  "signedShareOfConsolidatedProfitPct": 22.241722
+                },
+                {
+                  "label": "Services and other",
+                  "revenue": 12530,
+                  "profit": 931,
+                  "isReconciliation": false,
+                  "profitStatus": "derived",
+                  "marginPct": 7.430168,
+                  "shareOfPositiveProfitPct": 5.446355,
+                  "signedShareOfConsolidatedProfitPct": 5.446355
+                }
+              ],
+              "totalPositiveProfit": 17094,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 17094,
+              "notes": [
+                "Services and other gross profit = Automotive & Services and Other segment gross profit minus Automotive gross profit. Alternative view; do not add to segment totals."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Automotive",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Energy generation and storage",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Services and other",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Automotive",
+                    "target": "Positive profit contributions",
+                    "value": 12361
+                  },
+                  {
+                    "source": "Energy generation and storage",
+                    "target": "Positive profit contributions",
+                    "value": 3802
+                  },
+                  {
+                    "source": "Services and other",
+                    "target": "Positive profit contributions",
+                    "value": 931
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 17094
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2024,
@@ -4667,7 +7201,188 @@
             "operatingIncomeReconciles": true,
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-gross-profit",
+              "label": "Gross profit by reportable segment",
+              "profitMetric": "grossProfit",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "tesla-annual"
+              ],
+              "sourceSection": "MD&A – Cost of Revenues and Gross Margin; Segment Reporting",
+              "items": [
+                {
+                  "label": "Automotive & Services and Other",
+                  "revenue": 87604,
+                  "profit": 14810,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 16.905621,
+                  "shareOfPositiveProfitPct": 84.87106,
+                  "signedShareOfConsolidatedProfitPct": 84.87106
+                },
+                {
+                  "label": "Energy generation and storage",
+                  "revenue": 10086,
+                  "profit": 2640,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 26.174896,
+                  "shareOfPositiveProfitPct": 15.12894,
+                  "signedShareOfConsolidatedProfitPct": 15.12894
+                }
+              ],
+              "totalPositiveProfit": 17450,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 17450,
+              "notes": [
+                "Tesla reports segment gross profit, not segment operating or net income."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Automotive & Services and Other",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Energy generation and storage",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Automotive & Services and Other",
+                    "target": "Positive profit contributions",
+                    "value": 14810
+                  },
+                  {
+                    "source": "Energy generation and storage",
+                    "target": "Positive profit contributions",
+                    "value": 2640
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 17450
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            },
+            {
+              "id": "category-gross-profit",
+              "label": "Gross profit by revenue category",
+              "profitMetric": "grossProfit",
+              "classification": "revenue_categories",
+              "sourceIds": [
+                "tesla-annual"
+              ],
+              "sourceSection": "MD&A – Cost of Revenues and Gross Margin",
+              "items": [
+                {
+                  "label": "Automotive",
+                  "revenue": 77070,
+                  "profit": 14197,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 18.420916,
+                  "shareOfPositiveProfitPct": 81.358166,
+                  "signedShareOfConsolidatedProfitPct": 81.358166
+                },
+                {
+                  "label": "Energy generation and storage",
+                  "revenue": 10086,
+                  "profit": 2640,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 26.174896,
+                  "shareOfPositiveProfitPct": 15.12894,
+                  "signedShareOfConsolidatedProfitPct": 15.12894
+                },
+                {
+                  "label": "Services and other",
+                  "revenue": 10534,
+                  "profit": 613,
+                  "isReconciliation": false,
+                  "profitStatus": "derived",
+                  "marginPct": 5.819252,
+                  "shareOfPositiveProfitPct": 3.512894,
+                  "signedShareOfConsolidatedProfitPct": 3.512894
+                }
+              ],
+              "totalPositiveProfit": 17450,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 17450,
+              "notes": [
+                "Services and other gross profit = Automotive & Services and Other segment gross profit minus Automotive gross profit. Alternative view; do not add to segment totals."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Automotive",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Energy generation and storage",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Services and other",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Automotive",
+                    "target": "Positive profit contributions",
+                    "value": 14197
+                  },
+                  {
+                    "source": "Energy generation and storage",
+                    "target": "Positive profit contributions",
+                    "value": 2640
+                  },
+                  {
+                    "source": "Services and other",
+                    "target": "Positive profit contributions",
+                    "value": 613
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 17450
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         },
         {
           "fiscalYear": 2023,
@@ -4848,7 +7563,188 @@
             "operatingIncomeReconciles": true,
             "netIncomeReconciles": true,
             "internalSankeyNodesBalance": true
-          }
+          },
+          "profitBreakdowns": [
+            {
+              "id": "segment-gross-profit",
+              "label": "Gross profit by reportable segment",
+              "profitMetric": "grossProfit",
+              "classification": "reportable_segments",
+              "sourceIds": [
+                "tesla-annual"
+              ],
+              "sourceSection": "MD&A – Cost of Revenues and Gross Margin; Segment Reporting",
+              "items": [
+                {
+                  "label": "Automotive & Services and Other",
+                  "revenue": 90738,
+                  "profit": 16519,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 18.205162,
+                  "shareOfPositiveProfitPct": 93.539071,
+                  "signedShareOfConsolidatedProfitPct": 93.539071
+                },
+                {
+                  "label": "Energy generation and storage",
+                  "revenue": 6035,
+                  "profit": 1141,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 18.906379,
+                  "shareOfPositiveProfitPct": 6.460929,
+                  "signedShareOfConsolidatedProfitPct": 6.460929
+                }
+              ],
+              "totalPositiveProfit": 17660,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 17660,
+              "notes": [
+                "Tesla reports segment gross profit, not segment operating or net income."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Automotive & Services and Other",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Energy generation and storage",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Automotive & Services and Other",
+                    "target": "Positive profit contributions",
+                    "value": 16519
+                  },
+                  {
+                    "source": "Energy generation and storage",
+                    "target": "Positive profit contributions",
+                    "value": 1141
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 17660
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            },
+            {
+              "id": "category-gross-profit",
+              "label": "Gross profit by revenue category",
+              "profitMetric": "grossProfit",
+              "classification": "revenue_categories",
+              "sourceIds": [
+                "tesla-annual"
+              ],
+              "sourceSection": "MD&A – Cost of Revenues and Gross Margin",
+              "items": [
+                {
+                  "label": "Automotive",
+                  "revenue": 82419,
+                  "profit": 16030,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 19.449399,
+                  "shareOfPositiveProfitPct": 90.770102,
+                  "signedShareOfConsolidatedProfitPct": 90.770102
+                },
+                {
+                  "label": "Energy generation and storage",
+                  "revenue": 6035,
+                  "profit": 1141,
+                  "isReconciliation": false,
+                  "profitStatus": "reported",
+                  "marginPct": 18.906379,
+                  "shareOfPositiveProfitPct": 6.460929,
+                  "signedShareOfConsolidatedProfitPct": 6.460929
+                },
+                {
+                  "label": "Services and other",
+                  "revenue": 8319,
+                  "profit": 489,
+                  "isReconciliation": false,
+                  "profitStatus": "derived",
+                  "marginPct": 5.87811,
+                  "shareOfPositiveProfitPct": 2.768969,
+                  "signedShareOfConsolidatedProfitPct": 2.768969
+                }
+              ],
+              "totalPositiveProfit": 17660,
+              "totalLossesAndNegativeAdjustments": 0,
+              "consolidatedProfit": 17660,
+              "notes": [
+                "Services and other gross profit = Automotive & Services and Other segment gross profit minus Automotive gross profit. Alternative view; do not add to segment totals."
+              ],
+              "sankey": {
+                "nodes": [
+                  {
+                    "name": "Positive profit contributions",
+                    "role": "subtotal"
+                  },
+                  {
+                    "name": "Consolidated gross profit",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Automotive",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Energy generation and storage",
+                    "role": "profit"
+                  },
+                  {
+                    "name": "Services and other",
+                    "role": "profit"
+                  }
+                ],
+                "links": [
+                  {
+                    "source": "Automotive",
+                    "target": "Positive profit contributions",
+                    "value": 16030
+                  },
+                  {
+                    "source": "Energy generation and storage",
+                    "target": "Positive profit contributions",
+                    "value": 1141
+                  },
+                  {
+                    "source": "Services and other",
+                    "target": "Positive profit contributions",
+                    "value": 489
+                  },
+                  {
+                    "source": "Positive profit contributions",
+                    "target": "Consolidated gross profit",
+                    "value": 17660
+                  }
+                ]
+              },
+              "validation": {
+                "profitReconciles": true,
+                "revenueReconciles": true,
+                "sankeyConservesFlow": true
+              }
+            }
+          ]
         }
       ]
     }

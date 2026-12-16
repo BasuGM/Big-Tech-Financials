@@ -5,6 +5,7 @@ const years = () => fiscalLabels();
 const ids = () => companyIds();
 
 export const valueModes = ["absolute", "normalized"] as const;
+export const chartModes = ["flow", "profit"] as const;
 export const compareModes = ["absolute", "per100", "percent", "growth"] as const;
 export const historyMetrics = ["revenue", "netIncome", "grossMargin", "operatingMargin", "netMargin", "yoy"] as const;
 export const sortKeys = ["revenue", "netIncome", "grossMargin", "operatingMargin", "netMargin", "yoy"] as const;
@@ -55,12 +56,20 @@ export function parseExplorer(params: URLSearchParams, companyId: string) {
   const detailRaw = readParam(params, "detail");
   const detail = z.enum(["full", "simplified"]).safeParse(detailRaw);
   if (detailRaw && !detail.success) invalid.add("detail");
+  const chartRaw = readParam(params, "chart");
+  const chart = z.enum(chartModes).safeParse(chartRaw);
+  if (chartRaw && !chart.success) invalid.add("chart");
+  const profitRaw = readParam(params, "profit");
+  const knownProfit = new Set(company?.periods.flatMap((period) => period.profitBreakdowns.map((view) => view.id)) ?? []);
+  if (profitRaw && !knownProfit.has(profitRaw)) invalid.add("profit");
   return {
     invalid: invalid.size > 0,
     value: {
       year: yearRaw && !invalid.has("year") ? year : undefined,
       mode: mode.success ? mode.data : "absolute",
       detail: detail.success ? detail.data : "full",
+      chart: chart.success ? chart.data : "flow",
+      profit: profitRaw && knownProfit.has(profitRaw) ? profitRaw : undefined,
     },
   };
 }

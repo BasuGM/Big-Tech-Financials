@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SankeyPanel } from "@/components/charts/SankeyPanel";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { coverage, defaultComparisonYear, getCompanies, periodFor } from "@/lib/data/selectors";
 import { formatFiscal, formatMillions, formatPercent, formatPeriodEnd } from "@/lib/finance/format";
 import { prepareHistorical } from "@/lib/finance/flow";
@@ -45,10 +45,12 @@ export function HomePage() {
             dataset, without a stock ticker or a forecast.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button render={<Link href="/companies/" />}>Explore financials</Button>
-            <Button variant="secondary" render={<Link href="/learn/" />}>
+            <Link href="/companies/" className={buttonVariants()}>
+              Explore financials
+            </Link>
+            <Link href="/learn/" className={buttonVariants({ variant: "secondary" })}>
               How to read a flow
-            </Button>
+            </Link>
           </div>
         </div>
       </section>

@@ -91,7 +91,7 @@ flowchart LR
   pages --> charts["ECharts in the browser"]
 ```
 
-Company counts, fiscal labels, and coverage text are read from `BigTechFinancials-reference.json`. The current seed is schema 1.0.0, compiled on 16 December 2026. Amounts are USD millions. It contains 7 companies and 21 annual records, and no quarterly records.
+Company counts, fiscal labels, and coverage text are read from `BigTechFinancials-reference-v2.json`. The current seed is schema 1.1.0, compiled on 16 December 2026. Amounts are USD millions. It contains 7 companies, 21 annual records, 27 profit breakdown views, and no quarterly records.
 
 ```mermaid
 flowchart TD
