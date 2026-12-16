@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Chart } from "@/components/charts/Chart";
 import { SankeyPanel } from "@/components/charts/SankeyPanel";
-import { InvalidNote, fieldClass } from "@/components/layout/ui-bits";
+import { InvalidNote } from "@/components/layout/ui-bits";
+import { SelectField } from "@/components/ui/select-field";
 import { Slider } from "@/components/ui/slider";
 import { getCompany, latestPeriod, periodFor, periodsAscending, priorPeriod, sourcesFor } from "@/lib/data/selectors";
 import { defaultComparisonYear } from "@/lib/data/selectors";
@@ -96,20 +97,15 @@ export function Explorer({ id }: { id: string }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <label>
-            <span className="sr-only">Fiscal year</span>
-            <select
-              className={fieldClass()}
-              value={period.fiscalYear}
-              onChange={(event) => update({ year: Number(event.target.value) })}
-            >
-              {periodsAscending(company).map((item) => (
-                <option key={item.fiscalYear} value={item.fiscalYear}>
-                  {formatFiscal(item.fiscalYear)} · {formatPeriodEnd(item.periodEnd)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <SelectField
+            label="Fiscal year"
+            value={period.fiscalYear}
+            onValueChange={(next) => update({ year: next })}
+            options={periodsAscending(company).map((item) => ({
+              value: item.fiscalYear,
+              label: `${formatFiscal(item.fiscalYear)} · ${formatPeriodEnd(item.periodEnd)}`,
+            }))}
+          />
           <Link
             href={`/compare/?a=${company.id}&ay=${period.fiscalYear}`}
             className="inline-flex h-11 items-center rounded-full bg-secondary px-5 text-sm font-bold text-heading"
@@ -167,7 +163,7 @@ export function Explorer({ id }: { id: string }) {
             <Pill pressed={detail === "simplified"} onClick={() => update({ detail: "simplified" })}>Simplified</Pill>
           </div>
         </div>
-        <div className="mt-6 rounded-[16px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
+        <div className="mt-6 rounded-[8px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
           <SankeyPanel
             graph={graph}
             revenue={mode === "normalized" ? 100 : income.revenue}

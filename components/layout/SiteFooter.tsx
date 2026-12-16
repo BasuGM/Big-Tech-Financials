@@ -2,6 +2,7 @@ import Link from "next/link";
 import { coverage } from "@/lib/data/selectors";
 import { dataset } from "@/lib/data/load";
 import { formatPeriodEnd } from "@/lib/finance/format";
+import { Wordmark } from "@/components/layout/Wordmark";
 import { primaryNav } from "@/lib/routing/nav";
 
 export function SiteFooter() {
@@ -21,7 +22,7 @@ export function SiteFooter() {
     <footer className="mt-8 bg-surface">
       <div className="shell grid gap-10 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
-          <p className="font-display text-[1.25rem] text-heading">BigTechFinancials</p>
+          <Wordmark className="h-6 w-auto" />
           <p className="mt-4 max-w-md text-sm leading-6 text-body">
             Educational reference only. Figures come from the included historical dataset. They are not investment
             advice, a forecast, or a claim about the latest published financials.

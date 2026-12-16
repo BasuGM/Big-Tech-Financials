@@ -63,7 +63,7 @@ export function HomePage() {
               proportional inside this one diagram.
             </p>
           </div>
-          <div className="mt-8 rounded-[16px] border border-line bg-white p-5 shadow-[var(--shadow-card)] md:p-8">
+          <div className="mt-8 rounded-[8px] border border-line bg-white p-5 shadow-[var(--shadow-card)] md:p-8">
             <SankeyPanel
               graph={graph}
               revenue={previewPeriod.incomeStatement.revenue}
@@ -121,7 +121,7 @@ export function HomePage() {
                 <li key={company.id}>
                   <Link
                     href={`/companies/${company.id}/?year=${period.fiscalYear}`}
-                    className="block h-full rounded-[16px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition duration-200 hover:border-[#c5d7f6]"
+                    className="block h-full rounded-[8px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition duration-200 hover:border-[#c5d7f6]"
                   >
                     <div className="flex items-baseline justify-between gap-3">
                       <h3 className="subhead">{company.name}</h3>
@@ -264,7 +264,7 @@ export function HomePage() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="block rounded-[16px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition duration-200 hover:border-[#c5d7f6]"
+                className="block rounded-[8px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition duration-200 hover:border-[#c5d7f6]"
               >
                 <h3 className="subhead">{tool.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-body">{tool.body}</p>

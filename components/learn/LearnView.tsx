@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { SankeyPanel } from "@/components/charts/SankeyPanel";
 import { fieldClass } from "@/components/layout/ui-bits";
+import { SelectField } from "@/components/ui/select-field";
 import { dataset } from "@/lib/data/load";
 import {
   companiesInYear,
@@ -67,7 +68,7 @@ export function LearnView() {
           <p className="mt-4 text-base leading-7">
             Some money does not come from revenue. A tax benefit or non-operating gain enters from the side. A loss or a negative revenue adjustment leaves as its own outflow. Adding every band together would count the subtotals twice, so the diagram is not a sum of its links.
           </p>
-          <div className="mt-6 rounded-[16px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
+          <div className="mt-6 rounded-[8px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
             <p className="meta">
               {sampleCompany.name} · {formatFiscal(sample.fiscalYear)} · ended {formatPeriodEnd(sample.periodEnd)}
             </p>
@@ -189,24 +190,20 @@ function Quiz() {
   return (
     <section className="mt-16 max-w-[44rem]">
       <h2 className="section-title">A question from the filings</h2>
-      <label className="mt-4 block">
+      <div className="mt-4">
         <span className="meta">Fiscal label</span>
-        <select
-          className={fieldClass("mt-2")}
+        <SelectField
+          label="Fiscal label"
+          className="mt-2"
           value={year}
-          onChange={(event) => {
-            setYear(Number(event.target.value));
+          onValueChange={(next) => {
+            setYear(next);
             setIndex(0);
             setChoice(null);
           }}
-        >
-          {years.map((item) => (
-            <option key={item} value={item}>
-              {formatFiscal(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+          options={years.map((item) => ({ value: item, label: formatFiscal(item) }))}
+        />
+      </div>
       {question ? (
         <div className="mt-6">
           <p className="text-base leading-7">{question.prompt}</p>
@@ -220,7 +217,7 @@ function Quiz() {
                   <button
                     type="button"
                     onClick={() => setChoice(item)}
-                    className={`w-full rounded-[12px] border px-4 py-3 text-left text-sm ${
+                    className={`w-full rounded-[8px] border px-4 py-3 text-left text-sm ${
                       correct ? "border-[#1f7a4d] bg-[#f3faf6]" : wrong ? "border-[#9a3412] bg-[#fdf6f3]" : "border-line hover:border-[#c5d7f6]"
                     }`}
                   >

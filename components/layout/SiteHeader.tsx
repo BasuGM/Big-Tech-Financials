@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
+import { Wordmark } from "@/components/layout/Wordmark";
 import { primaryNav } from "@/lib/routing/nav";
 
 function active(pathname: string, href: string) {
@@ -19,8 +20,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md">
       <div className="shell flex h-16 items-center justify-between gap-4 md:h-[72px]">
-        <Link href="/" className="font-display text-[1.125rem] leading-none tracking-[-0.02em] text-heading">
-          BigTechFinancials
+        <Link href="/" className="shrink-0">
+          <Wordmark className="h-[22px] w-auto" />
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {primaryNav.map((link) => (

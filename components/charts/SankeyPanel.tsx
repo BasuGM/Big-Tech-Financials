@@ -157,7 +157,7 @@ export function SankeyPanel({
         </div>
       </details>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="h-[min(900px,calc(100%-2rem))] w-[min(1180px,calc(100%-2rem))] max-w-none overflow-auto rounded-[20px] bg-white p-6 shadow-[var(--shadow-dialog)] sm:max-w-none">
+        <DialogContent className="h-[min(900px,calc(100%-2rem))] w-[min(1180px,calc(100%-2rem))] max-w-none overflow-auto rounded-[8px] bg-white p-6 shadow-[var(--shadow-dialog)] sm:max-w-none">
           <DialogTitle className="font-display text-[1.375rem] leading-[1.25]">{exportTitle}</DialogTitle>
           <div className="mt-4">
             <Chart option={option} height={Math.max(height, 560)} label={label} />

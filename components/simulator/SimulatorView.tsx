@@ -2,7 +2,8 @@
 
 import { Chart } from "@/components/charts/Chart";
 import { SankeyPanel } from "@/components/charts/SankeyPanel";
-import { InvalidNote, fieldClass } from "@/components/layout/ui-bits";
+import { InvalidNote } from "@/components/layout/ui-bits";
+import { SelectField } from "@/components/ui/select-field";
 import { Slider } from "@/components/ui/slider";
 import { groupedBarOption } from "@/lib/charts/options";
 import {
@@ -101,41 +102,40 @@ export function SimulatorView() {
         A deterministic sketch of the selected year. Move the factors and the accounting identity is recalculated. Nothing here is a forecast.
       </p>
       <InvalidNote show={parsed.invalid} />
-      <div className="mt-6 rounded-[12px] border border-[#c5d7f6] bg-secondary px-5 py-4 text-sm leading-6 text-body">
+      <div className="mt-6 rounded-[8px] border border-[#c5d7f6] bg-secondary px-5 py-4 text-sm leading-6 text-body">
         Hypothetical illustration. Positive revenue lines scale by the revenue factor times any stream factor. Negative revenue adjustments stay fixed. Cost of revenue and operating expenses follow the expense factor. Non-operating items, tax, and post-tax adjustments stay at the reported amounts unless you open them below.
       </div>
 
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="grid gap-4">
-            <label>
+            <div>
               <span className="meta">Company</span>
-              <select
-                className={fieldClass("mt-2 w-full")}
+              <SelectField
+                label="Company"
+                className="mt-2 w-full"
                 value={company.id}
-                onChange={(event) => {
-                  const next = getCompany(event.target.value)!;
+                onValueChange={(id) => {
+                  const next = getCompany(id)!;
                   const nextYear = periodFor(next, year)?.fiscalYear ?? periodsAscending(next).at(-1)!.fiscalYear;
                   commit({ ...identityInput(), company: next.id, year: nextYear, streamFactors: {} });
                 }}
-              >
-                {companies.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
+                options={companies.map((item) => ({ value: item.id, label: item.name }))}
+              />
+            </div>
+            <div>
               <span className="meta">Baseline year</span>
-              <select className={fieldClass("mt-2 w-full")} value={year} onChange={(event) => commit({ year: Number(event.target.value), streamFactors: {} })}>
-                {periodsAscending(company).map((item) => (
-                  <option key={item.fiscalYear} value={item.fiscalYear}>
-                    {formatFiscal(item.fiscalYear)} · {formatPeriodEnd(item.periodEnd)}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <SelectField
+                label="Baseline year"
+                className="mt-2 w-full"
+                value={year}
+                onValueChange={(next) => commit({ year: next, streamFactors: {} })}
+                options={periodsAscending(company).map((item) => ({
+                  value: item.fiscalYear,
+                  label: `${formatFiscal(item.fiscalYear)} · ${formatPeriodEnd(item.periodEnd)}`,
+                }))}
+              />
+            </div>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-2">
@@ -205,7 +205,7 @@ export function SimulatorView() {
           <p className="meta mt-4">
             Net margin {formatPercent(baselineMargins.net)} reported, {formatPercent(result.margins.net)} hypothetical.
           </p>
-          <div className="mt-6 rounded-[16px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
+          <div className="mt-6 rounded-[8px] border border-line bg-white p-4 shadow-[var(--shadow-card)] md:p-6">
             {result.graph ? (
               <SankeyPanel
                 graph={result.graph}

@@ -2,7 +2,8 @@
 
 import { Chart } from "@/components/charts/Chart";
 import { SankeyPanel } from "@/components/charts/SankeyPanel";
-import { InvalidNote, fieldClass } from "@/components/layout/ui-bits";
+import { InvalidNote } from "@/components/layout/ui-bits";
+import { SelectField } from "@/components/ui/select-field";
 import { columnStats, normalizeGraph, prepareHistorical } from "@/lib/finance/flow";
 import { sharedPlotHeights } from "@/lib/charts/scale";
 import { horizontalBarOption } from "@/lib/charts/options";
@@ -96,46 +97,42 @@ export function CompareView() {
 
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {slots.map((slot, index) => (
-          <div key={`${slot.id}-${index}`} className="rounded-[16px] border border-line bg-white p-4 shadow-[var(--shadow-card)]">
-            <label className="block">
+          <div key={`${slot.id}-${index}`} className="rounded-[8px] border border-line bg-white p-4 shadow-[var(--shadow-card)]">
+            <div>
               <span className="meta">Company</span>
-              <select
-                className={fieldClass("mt-2 w-full")}
+              <SelectField
+                label={`Company ${index + 1}`}
+                className="mt-2 w-full"
                 value={slot.id}
-                onChange={(event) => {
-                  const id = event.target.value;
+                onValueChange={(id) => {
                   const company = getCompany(id)!;
                   const year = periodFor(company, slot.year)?.fiscalYear ?? periodsAscending(company).at(-1)!.fiscalYear;
                   const next = slots.map((item, itemIndex) => (itemIndex === index ? { id, year } : item));
                   commit(next);
                 }}
-              >
-                {companies.map((company) => (
-                  <option key={company.id} value={company.id} disabled={chosen.has(company.id) && company.id !== slot.id}>
-                    {company.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="mt-3 block">
+                options={companies.map((company) => ({
+                  value: company.id,
+                  label: company.name,
+                  disabled: chosen.has(company.id) && company.id !== slot.id,
+                }))}
+              />
+            </div>
+            <div className="mt-3">
               <span className="meta">Fiscal year</span>
-              <select
-                className={fieldClass("mt-2 w-full")}
+              <SelectField
+                label={`Fiscal year ${index + 1}`}
+                className="mt-2 w-full"
                 value={slot.year}
-                onChange={(event) => {
-                  const next = slots.map((item, itemIndex) =>
-                    itemIndex === index ? { ...item, year: Number(event.target.value) } : item,
-                  );
+                onValueChange={(year) => {
+                  const next = slots.map((item, itemIndex) => (itemIndex === index ? { ...item, year } : item));
                   commit(next);
                 }}
-              >
-                {periodsAscending(getCompany(slot.id)!).map((period) => (
-                  <option key={period.fiscalYear} value={period.fiscalYear}>
-                    {formatFiscal(period.fiscalYear)} · {formatPeriodEnd(period.periodEnd)}
-                  </option>
-                ))}
-              </select>
-            </label>
+                options={periodsAscending(getCompany(slot.id)!).map((period) => ({
+                  value: period.fiscalYear,
+                  label: `${formatFiscal(period.fiscalYear)} · ${formatPeriodEnd(period.periodEnd)}`,
+                }))}
+              />
+            </div>
             {slots.length > 2 ? (
               <button
                 type="button"
@@ -150,7 +147,7 @@ export function CompareView() {
         {slots.length < 3 ? (
           <button
             type="button"
-            className="rounded-[16px] border border-dashed border-line px-4 py-8 text-sm font-bold text-primary"
+            className="rounded-[8px] border border-dashed border-line px-4 py-8 text-sm font-bold text-primary"
             onClick={() => {
               const remaining = companies.find((company) => !chosen.has(company.id));
               if (!remaining) return;
@@ -179,7 +176,7 @@ export function CompareView() {
           </p>
           <div className="mt-6 grid items-start gap-8">
             {records.map((record, index) => (
-              <div key={record.company.id} className="rounded-[16px] border border-line bg-white p-5 shadow-[var(--shadow-card)] md:p-6">
+              <div key={record.company.id} className="rounded-[8px] border border-line bg-white p-5 shadow-[var(--shadow-card)] md:p-6">
                 <h3 className="subhead">{record.company.name}</h3>
                 <p className="meta mt-1">
                   {formatFiscal(record.period.fiscalYear)} · {formatPeriodEnd(record.period.periodEnd)}

@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { Chart } from "@/components/charts/Chart";
-import { InvalidNote, fieldClass } from "@/components/layout/ui-bits";
+import { InvalidNote } from "@/components/layout/ui-bits";
+import { SelectField } from "@/components/ui/select-field";
 import { heatmapOption, horizontalBarOption, lineOption, stackedBarOption } from "@/lib/charts/options";
 import {
   defaultComparisonYear,
@@ -170,16 +171,16 @@ export function HistoryView() {
       <InvalidNote show={parsed.invalid} />
 
       <div className="mt-8 flex flex-wrap items-end gap-3">
-        <label>
+        <div>
           <span className="meta">Metric</span>
-          <select className={fieldClass("mt-2 block")} value={metric} onChange={(event) => commit({ metric: event.target.value as typeof metric })}>
-            {historyMetrics.map((item) => (
-              <option key={item} value={item}>
-                {metricLabels[item]}
-              </option>
-            ))}
-          </select>
-        </label>
+          <SelectField
+            label="Metric"
+            className="mt-2"
+            value={metric}
+            onValueChange={(next) => commit({ metric: next })}
+            options={historyMetrics.map((item) => ({ value: item, label: metricLabels[item] }))}
+          />
+        </div>
         <div className="flex items-center gap-2">
           <button type="button" className="h-11 rounded-full bg-surface px-4 text-sm" onClick={() => step(-1)}>
             Back
@@ -191,14 +192,20 @@ export function HistoryView() {
             Forward
           </button>
         </div>
-        <label>
+        <div>
           <span className="meta">Speed</span>
-          <select className={fieldClass("mt-2 block")} value={speed} onChange={(event) => setSpeed(Number(event.target.value))}>
-            <option value={0.75}>Slow</option>
-            <option value={1}>Steady</option>
-            <option value={1.5}>Fast</option>
-          </select>
-        </label>
+          <SelectField
+            label="Speed"
+            className="mt-2"
+            value={speed}
+            onValueChange={setSpeed}
+            options={[
+              { value: 0.75, label: "Slow" },
+              { value: 1, label: "Steady" },
+              { value: 1.5, label: "Fast" },
+            ]}
+          />
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Companies">
@@ -264,16 +271,12 @@ export function HistoryView() {
         <section className="mt-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="section-title">Composition</h2>
-            <label>
-              <span className="sr-only">Composition company</span>
-              <select className={fieldClass()} value={focusCompany.id} onChange={(event) => commit({ focus: event.target.value })}>
-                {selected.map((id) => (
-                  <option key={id} value={id}>
-                    {getCompany(id)?.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <SelectField
+              label="Composition company"
+              value={focusCompany.id}
+              onValueChange={(next) => commit({ focus: next })}
+              options={selected.map((id) => ({ value: id, label: getCompany(id)?.name ?? id }))}
+            />
           </div>
           <p className="meta mt-3">{classificationLabel(focusPeriods[0]?.revenueBreakdown.classification ?? "")}</p>
           {composition ? (

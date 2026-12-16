@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { InvalidNote, fieldClass } from "@/components/layout/ui-bits";
+import { SelectField } from "@/components/ui/select-field";
 import { defaultComparisonYear, fiscalLabels, getCompanies, periodFor } from "@/lib/data/selectors";
 import { formatFiscal, formatMillions, formatPercent, formatPeriodEnd } from "@/lib/finance/format";
 import { margins, revenueYoy, sortValue, type SortKey } from "@/lib/finance/metrics";
@@ -77,30 +78,18 @@ export function Directory() {
             className={fieldClass("w-full")}
           />
         </label>
-        <label>
-          <span className="sr-only">Fiscal year</span>
-          <select value={year} onChange={(event) => update({ year: Number(event.target.value) })} className={fieldClass()}>
-            {fiscalLabels().map((label) => (
-              <option key={label} value={label}>
-                {formatFiscal(label)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="sr-only">Sort</span>
-          <select
-            value={parsed.value.sort}
-            onChange={(event) => update({ sort: event.target.value as SortKey })}
-            className={fieldClass()}
-          >
-            {sorts.map((sort) => (
-              <option key={sort.id} value={sort.id}>
-                Sort by {sort.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SelectField
+          label="Fiscal year"
+          value={year}
+          onValueChange={(next) => update({ year: next })}
+          options={fiscalLabels().map((item) => ({ value: item, label: formatFiscal(item) }))}
+        />
+        <SelectField
+          label="Sort"
+          value={parsed.value.sort}
+          onValueChange={(next) => update({ sort: next })}
+          options={sorts.map((sort) => ({ value: sort.id, label: `Sort by ${sort.label}` }))}
+        />
         <div className="flex rounded-full bg-surface p-1">
           {(["grid", "table"] as const).map((view) => (
             <button
@@ -139,7 +128,7 @@ export function Directory() {
               <li key={company.id}>
                 <Link
                   href={`/companies/${company.id}/${period ? `?year=${period.fiscalYear}` : ""}`}
-                  className="block h-full rounded-[16px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition duration-200 hover:border-[#c5d7f6]"
+                  className="block h-full rounded-[8px] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition duration-200 hover:border-[#c5d7f6]"
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h2 className="subhead">{company.name}</h2>
@@ -178,7 +167,7 @@ export function Directory() {
           })}
         </ul>
       ) : (
-        <div className="mt-8 overflow-x-auto rounded-[16px] border border-line">
+        <div className="mt-8 overflow-x-auto rounded-[8px] border border-line">
           <table className="w-full min-w-[46rem] text-left text-sm">
             <thead className="meta bg-surface">
               <tr>
