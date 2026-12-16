@@ -1,0 +1,4856 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "BigTechFinancials",
+  "datasetType": "static_reference_seed",
+  "compiledOn": "2026-12-16",
+  "currency": "USD",
+  "unit": "millions",
+  "scope": {
+    "companies": 7,
+    "annualRecords": 21,
+    "quarterlyRecords": 0,
+    "description": "Three comparative annual periods from FY2025 annual filings, except NVIDIA FY2026 filing. Historical reference, not latest available data."
+  },
+  "methodology": {
+    "reportedFields": "Income statement amounts and revenue breakdowns transcribed from official comparative annual tables; costs and taxes use positive expense convention, signed adjustments retain sign.",
+    "derivedFields": [
+      "grossProfit (revenue minus cost of revenue)",
+      "grossMarginPct",
+      "operatingMarginPct",
+      "netMarginPct",
+      "Sankey nodes and links",
+      "Tesla costOfRevenue (revenue minus reported gross profit)"
+    ],
+    "missingData": "null means not included in this reference, not necessarily undisclosed. Never interpret null as zero.",
+    "sankey": "All link amounts nonnegative; positive non-operating income and tax benefits enter as separate sources; negative revenue adjustments and losses are outflows. Intermediate nodes conserve flow. Do not sum all links as total revenue.",
+    "comparability": "Different fiscal year ends and classifications; display periodEnd and classification. Figures are not latest or calendar-aligned. Net income is consolidated. No estimated product-level profits.",
+    "normalization": "For $100 revenue mode divide each link value by incomeStatement.revenue and multiply by 100; independent income sources can exceed the $100 revenue base.",
+    "limitations": "Quarterly data, cash flows, employee counts, geography and additional companies are outside this reference seed. Segment data is included only where transcribed and reconciled. No runtime API required."
+  },
+  "companies": [
+    {
+      "id": "apple",
+      "name": "Apple",
+      "ticker": "AAPL",
+      "sources": [
+        {
+          "id": "apple-annual",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+          "type": "annual_report_or_annual_results",
+          "sections": [
+            "Consolidated income statement",
+            "Revenue disaggregation",
+            "Segment information"
+          ]
+        }
+      ],
+      "notes": [
+        "Product-category operating profits are not provided here; Apple reports geographic operating segments."
+      ],
+      "periods": [
+        {
+          "fiscalYear": 2025,
+          "periodType": "annual",
+          "periodEnd": "2025-09-27",
+          "sourceIds": [
+            "apple-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 416161,
+            "costOfRevenue": 220960,
+            "grossProfit": 195201,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 34550
+              },
+              {
+                "label": "Selling, general and administrative",
+                "amount": 27601
+              }
+            ],
+            "operatingIncome": 133050,
+            "nonOperatingIncomeNet": -321,
+            "pretaxIncome": 132729,
+            "incomeTaxExpense": 20719,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 112010,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "product_and_service_categories",
+            "items": [
+              {
+                "label": "iPhone",
+                "amount": 209586
+              },
+              {
+                "label": "Mac",
+                "amount": 33708
+              },
+              {
+                "label": "iPad",
+                "amount": 28023
+              },
+              {
+                "label": "Wearables, Home and Accessories",
+                "amount": 35686
+              },
+              {
+                "label": "Services",
+                "amount": 109158
+              }
+            ]
+          },
+          "operatingSegments": null,
+          "derivedMetrics": {
+            "grossMarginPct": 46.9052,
+            "operatingMarginPct": 31.9708,
+            "netMarginPct": 26.9151
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "iPhone",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Mac",
+                "category": "revenue"
+              },
+              {
+                "name": "iPad",
+                "category": "revenue"
+              },
+              {
+                "name": "Wearables, Home and Accessories",
+                "category": "revenue"
+              },
+              {
+                "name": "Services",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Selling, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating expense, net",
+                "category": "expense"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "iPhone",
+                "target": "Revenue",
+                "value": 209586
+              },
+              {
+                "source": "Mac",
+                "target": "Revenue",
+                "value": 33708
+              },
+              {
+                "source": "iPad",
+                "target": "Revenue",
+                "value": 28023
+              },
+              {
+                "source": "Wearables, Home and Accessories",
+                "target": "Revenue",
+                "value": 35686
+              },
+              {
+                "source": "Services",
+                "target": "Revenue",
+                "value": 109158
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 220960
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 195201
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 34550
+              },
+              {
+                "source": "Gross profit",
+                "target": "Selling, general and administrative",
+                "value": 27601
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 133050
+              },
+              {
+                "source": "Operating income",
+                "target": "Non-operating expense, net",
+                "value": 321
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 132729
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 20719
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 112010
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true
+          }
+        },
+        {
+          "fiscalYear": 2024,
+          "periodType": "annual",
+          "periodEnd": "2024-09-28",
+          "sourceIds": [
+            "apple-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 391035,
+            "costOfRevenue": 210352,
+            "grossProfit": 180683,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 31370
+              },
+              {
+                "label": "Selling, general and administrative",
+                "amount": 26097
+              }
+            ],
+            "operatingIncome": 123216,
+            "nonOperatingIncomeNet": 269,
+            "pretaxIncome": 123485,
+            "incomeTaxExpense": 29749,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 93736,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "product_and_service_categories",
+            "items": [
+              {
+                "label": "iPhone",
+                "amount": 201183
+              },
+              {
+                "label": "Mac",
+                "amount": 29984
+              },
+              {
+                "label": "iPad",
+                "amount": 26694
+              },
+              {
+                "label": "Wearables, Home and Accessories",
+                "amount": 37005
+              },
+              {
+                "label": "Services",
+                "amount": 96169
+              }
+            ]
+          },
+          "operatingSegments": null,
+          "derivedMetrics": {
+            "grossMarginPct": 46.2063,
+            "operatingMarginPct": 31.5102,
+            "netMarginPct": 23.9713
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "iPhone",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Mac",
+                "category": "revenue"
+              },
+              {
+                "name": "iPad",
+                "category": "revenue"
+              },
+              {
+                "name": "Wearables, Home and Accessories",
+                "category": "revenue"
+              },
+              {
+                "name": "Services",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Selling, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "iPhone",
+                "target": "Revenue",
+                "value": 201183
+              },
+              {
+                "source": "Mac",
+                "target": "Revenue",
+                "value": 29984
+              },
+              {
+                "source": "iPad",
+                "target": "Revenue",
+                "value": 26694
+              },
+              {
+                "source": "Wearables, Home and Accessories",
+                "target": "Revenue",
+                "value": 37005
+              },
+              {
+                "source": "Services",
+                "target": "Revenue",
+                "value": 96169
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 210352
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 180683
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 31370
+              },
+              {
+                "source": "Gross profit",
+                "target": "Selling, general and administrative",
+                "value": 26097
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 123216
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 123216
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 269
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 29749
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 93736
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true
+          }
+        },
+        {
+          "fiscalYear": 2023,
+          "periodType": "annual",
+          "periodEnd": "2023-09-30",
+          "sourceIds": [
+            "apple-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 383285,
+            "costOfRevenue": 214137,
+            "grossProfit": 169148,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 29915
+              },
+              {
+                "label": "Selling, general and administrative",
+                "amount": 24932
+              }
+            ],
+            "operatingIncome": 114301,
+            "nonOperatingIncomeNet": -565,
+            "pretaxIncome": 113736,
+            "incomeTaxExpense": 16741,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 96995,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "product_and_service_categories",
+            "items": [
+              {
+                "label": "iPhone",
+                "amount": 200583
+              },
+              {
+                "label": "Mac",
+                "amount": 29357
+              },
+              {
+                "label": "iPad",
+                "amount": 28300
+              },
+              {
+                "label": "Wearables, Home and Accessories",
+                "amount": 39845
+              },
+              {
+                "label": "Services",
+                "amount": 85200
+              }
+            ]
+          },
+          "operatingSegments": null,
+          "derivedMetrics": {
+            "grossMarginPct": 44.1311,
+            "operatingMarginPct": 29.8214,
+            "netMarginPct": 25.3062
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "iPhone",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Mac",
+                "category": "revenue"
+              },
+              {
+                "name": "iPad",
+                "category": "revenue"
+              },
+              {
+                "name": "Wearables, Home and Accessories",
+                "category": "revenue"
+              },
+              {
+                "name": "Services",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Selling, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating expense, net",
+                "category": "expense"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "iPhone",
+                "target": "Revenue",
+                "value": 200583
+              },
+              {
+                "source": "Mac",
+                "target": "Revenue",
+                "value": 29357
+              },
+              {
+                "source": "iPad",
+                "target": "Revenue",
+                "value": 28300
+              },
+              {
+                "source": "Wearables, Home and Accessories",
+                "target": "Revenue",
+                "value": 39845
+              },
+              {
+                "source": "Services",
+                "target": "Revenue",
+                "value": 85200
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 214137
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 169148
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 29915
+              },
+              {
+                "source": "Gross profit",
+                "target": "Selling, general and administrative",
+                "value": 24932
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 114301
+              },
+              {
+                "source": "Operating income",
+                "target": "Non-operating expense, net",
+                "value": 565
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 113736
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 16741
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 96995
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "ticker": "MSFT",
+      "sources": [
+        {
+          "id": "microsoft-annual",
+          "url": "https://www.microsoft.com/investor/reports/ar25/",
+          "type": "annual_report_or_annual_results",
+          "sections": [
+            "Consolidated income statement",
+            "Revenue disaggregation",
+            "Segment information"
+          ]
+        },
+        {
+          "id": "microsoft-income",
+          "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/income-statements",
+          "type": "official_earnings_release"
+        },
+        {
+          "id": "microsoft-segments",
+          "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/segment-revenues",
+          "type": "official_earnings_release"
+        }
+      ],
+      "notes": [
+        "Prior-year segment figures recast in FY2025 reporting."
+      ],
+      "periods": [
+        {
+          "fiscalYear": 2025,
+          "periodType": "annual",
+          "periodEnd": "2025-06-30",
+          "sourceIds": [
+            "microsoft-annual",
+            "microsoft-income",
+            "microsoft-segments"
+          ],
+          "incomeStatement": {
+            "revenue": 281724,
+            "costOfRevenue": 87831,
+            "grossProfit": 193893,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 32488
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 25654
+              },
+              {
+                "label": "General and administrative",
+                "amount": 7223
+              }
+            ],
+            "operatingIncome": 128528,
+            "nonOperatingIncomeNet": -4901,
+            "pretaxIncome": 123627,
+            "incomeTaxExpense": 21795,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 101832,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "operating_segments",
+            "items": [
+              {
+                "label": "Productivity and Business Processes",
+                "amount": 120810
+              },
+              {
+                "label": "Intelligent Cloud",
+                "amount": 106265
+              },
+              {
+                "label": "More Personal Computing",
+                "amount": 54649
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Productivity and Business Processes",
+              "revenue": 120810,
+              "operatingIncome": 69773,
+              "isReconciliation": false
+            },
+            {
+              "label": "Intelligent Cloud",
+              "revenue": 106265,
+              "operatingIncome": 44589,
+              "isReconciliation": false
+            },
+            {
+              "label": "More Personal Computing",
+              "revenue": 54649,
+              "operatingIncome": 14166,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 68.8237,
+            "operatingMarginPct": 45.622,
+            "netMarginPct": 36.146
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Productivity and Business Processes",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Intelligent Cloud",
+                "category": "revenue"
+              },
+              {
+                "name": "More Personal Computing",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating expense, net",
+                "category": "expense"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Productivity and Business Processes",
+                "target": "Revenue",
+                "value": 120810
+              },
+              {
+                "source": "Intelligent Cloud",
+                "target": "Revenue",
+                "value": 106265
+              },
+              {
+                "source": "More Personal Computing",
+                "target": "Revenue",
+                "value": 54649
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 87831
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 193893
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 32488
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 25654
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 7223
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 128528
+              },
+              {
+                "source": "Operating income",
+                "target": "Non-operating expense, net",
+                "value": 4901
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 123627
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 21795
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 101832
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2024,
+          "periodType": "annual",
+          "periodEnd": "2024-06-30",
+          "sourceIds": [
+            "microsoft-annual",
+            "microsoft-income",
+            "microsoft-segments"
+          ],
+          "incomeStatement": {
+            "revenue": 245122,
+            "costOfRevenue": 74114,
+            "grossProfit": 171008,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 29510
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 24456
+              },
+              {
+                "label": "General and administrative",
+                "amount": 7609
+              }
+            ],
+            "operatingIncome": 109433,
+            "nonOperatingIncomeNet": -1646,
+            "pretaxIncome": 107787,
+            "incomeTaxExpense": 19651,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 88136,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "operating_segments",
+            "items": [
+              {
+                "label": "Productivity and Business Processes",
+                "amount": 106820
+              },
+              {
+                "label": "Intelligent Cloud",
+                "amount": 87464
+              },
+              {
+                "label": "More Personal Computing",
+                "amount": 50838
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Productivity and Business Processes",
+              "revenue": 106820,
+              "operatingIncome": 59661,
+              "isReconciliation": false
+            },
+            {
+              "label": "Intelligent Cloud",
+              "revenue": 87464,
+              "operatingIncome": 37813,
+              "isReconciliation": false
+            },
+            {
+              "label": "More Personal Computing",
+              "revenue": 50838,
+              "operatingIncome": 11959,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 69.7644,
+            "operatingMarginPct": 44.6443,
+            "netMarginPct": 35.956
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Productivity and Business Processes",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Intelligent Cloud",
+                "category": "revenue"
+              },
+              {
+                "name": "More Personal Computing",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating expense, net",
+                "category": "expense"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Productivity and Business Processes",
+                "target": "Revenue",
+                "value": 106820
+              },
+              {
+                "source": "Intelligent Cloud",
+                "target": "Revenue",
+                "value": 87464
+              },
+              {
+                "source": "More Personal Computing",
+                "target": "Revenue",
+                "value": 50838
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 74114
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 171008
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 29510
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 24456
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 7609
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 109433
+              },
+              {
+                "source": "Operating income",
+                "target": "Non-operating expense, net",
+                "value": 1646
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 107787
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 19651
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 88136
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2023,
+          "periodType": "annual",
+          "periodEnd": "2023-06-30",
+          "sourceIds": [
+            "microsoft-annual",
+            "microsoft-income",
+            "microsoft-segments"
+          ],
+          "incomeStatement": {
+            "revenue": 211915,
+            "costOfRevenue": 65863,
+            "grossProfit": 146052,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 27195
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 22759
+              },
+              {
+                "label": "General and administrative",
+                "amount": 7575
+              }
+            ],
+            "operatingIncome": 88523,
+            "nonOperatingIncomeNet": 788,
+            "pretaxIncome": 89311,
+            "incomeTaxExpense": 16950,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 72361,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "operating_segments",
+            "items": [
+              {
+                "label": "Productivity and Business Processes",
+                "amount": 94151
+              },
+              {
+                "label": "Intelligent Cloud",
+                "amount": 72944
+              },
+              {
+                "label": "More Personal Computing",
+                "amount": 44820
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Productivity and Business Processes",
+              "revenue": 94151,
+              "operatingIncome": 50074,
+              "isReconciliation": false
+            },
+            {
+              "label": "Intelligent Cloud",
+              "revenue": 72944,
+              "operatingIncome": 28411,
+              "isReconciliation": false
+            },
+            {
+              "label": "More Personal Computing",
+              "revenue": 44820,
+              "operatingIncome": 10038,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 68.9201,
+            "operatingMarginPct": 41.7729,
+            "netMarginPct": 34.1462
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Productivity and Business Processes",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Intelligent Cloud",
+                "category": "revenue"
+              },
+              {
+                "name": "More Personal Computing",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Productivity and Business Processes",
+                "target": "Revenue",
+                "value": 94151
+              },
+              {
+                "source": "Intelligent Cloud",
+                "target": "Revenue",
+                "value": 72944
+              },
+              {
+                "source": "More Personal Computing",
+                "target": "Revenue",
+                "value": 44820
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 65863
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 146052
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 27195
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 22759
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 7575
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 88523
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 88523
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 788
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 16950
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 72361
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "alphabet",
+      "name": "Alphabet",
+      "ticker": "GOOGL",
+      "sources": [
+        {
+          "id": "alphabet-annual",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "type": "annual_report_or_annual_results",
+          "sections": [
+            "Consolidated income statement",
+            "Revenue disaggregation",
+            "Segment information"
+          ]
+        }
+      ],
+      "notes": [
+        "The reconciliation row combines two different unallocated adjustments, not a business segment."
+      ],
+      "periods": [
+        {
+          "fiscalYear": 2025,
+          "periodType": "annual",
+          "periodEnd": "2025-12-31",
+          "sourceIds": [
+            "alphabet-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 402836,
+            "costOfRevenue": 162535,
+            "grossProfit": 240301,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 61087
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 28693
+              },
+              {
+                "label": "General and administrative",
+                "amount": 21482
+              }
+            ],
+            "operatingIncome": 129039,
+            "nonOperatingIncomeNet": 29787,
+            "pretaxIncome": 158826,
+            "incomeTaxExpense": 26656,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 132170,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "segments_with_hedging_adjustment",
+            "items": [
+              {
+                "label": "Google Services",
+                "amount": 342721
+              },
+              {
+                "label": "Google Cloud",
+                "amount": 58705
+              },
+              {
+                "label": "Other Bets",
+                "amount": 1537
+              },
+              {
+                "label": "Revenue hedging gains or losses",
+                "amount": -127
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Google Services",
+              "revenue": 342721,
+              "operatingIncome": 139404,
+              "isReconciliation": false
+            },
+            {
+              "label": "Google Cloud",
+              "revenue": 58705,
+              "operatingIncome": 13910,
+              "isReconciliation": false
+            },
+            {
+              "label": "Other Bets",
+              "revenue": 1537,
+              "operatingIncome": -7515,
+              "isReconciliation": false
+            },
+            {
+              "label": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+              "revenue": -127,
+              "operatingIncome": -16760,
+              "isReconciliation": true
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 59.6523,
+            "operatingMarginPct": 32.0326,
+            "netMarginPct": 32.8099
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Google Services",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue before adjustments",
+                "category": "subtotal"
+              },
+              {
+                "name": "Google Cloud",
+                "category": "revenue"
+              },
+              {
+                "name": "Other Bets",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue hedging gains or losses",
+                "category": "expense"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Google Services",
+                "target": "Revenue before adjustments",
+                "value": 342721
+              },
+              {
+                "source": "Google Cloud",
+                "target": "Revenue before adjustments",
+                "value": 58705
+              },
+              {
+                "source": "Other Bets",
+                "target": "Revenue before adjustments",
+                "value": 1537
+              },
+              {
+                "source": "Revenue before adjustments",
+                "target": "Revenue hedging gains or losses",
+                "value": 127
+              },
+              {
+                "source": "Revenue before adjustments",
+                "target": "Revenue",
+                "value": 402836
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 162535
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 240301
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 61087
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 28693
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 21482
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 129039
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 129039
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 29787
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 26656
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 132170
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2024,
+          "periodType": "annual",
+          "periodEnd": "2024-12-31",
+          "sourceIds": [
+            "alphabet-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 350018,
+            "costOfRevenue": 146306,
+            "grossProfit": 203712,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 49326
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 27808
+              },
+              {
+                "label": "General and administrative",
+                "amount": 14188
+              }
+            ],
+            "operatingIncome": 112390,
+            "nonOperatingIncomeNet": 7425,
+            "pretaxIncome": 119815,
+            "incomeTaxExpense": 19697,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 100118,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "segments_with_hedging_adjustment",
+            "items": [
+              {
+                "label": "Google Services",
+                "amount": 304930
+              },
+              {
+                "label": "Google Cloud",
+                "amount": 43229
+              },
+              {
+                "label": "Other Bets",
+                "amount": 1648
+              },
+              {
+                "label": "Revenue hedging gains or losses",
+                "amount": 211
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Google Services",
+              "revenue": 304930,
+              "operatingIncome": 121263,
+              "isReconciliation": false
+            },
+            {
+              "label": "Google Cloud",
+              "revenue": 43229,
+              "operatingIncome": 6112,
+              "isReconciliation": false
+            },
+            {
+              "label": "Other Bets",
+              "revenue": 1648,
+              "operatingIncome": -4444,
+              "isReconciliation": false
+            },
+            {
+              "label": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+              "revenue": 211,
+              "operatingIncome": -10541,
+              "isReconciliation": true
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 58.2004,
+            "operatingMarginPct": 32.1098,
+            "netMarginPct": 28.6037
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Google Services",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Google Cloud",
+                "category": "revenue"
+              },
+              {
+                "name": "Other Bets",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue hedging gains or losses",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Google Services",
+                "target": "Revenue",
+                "value": 304930
+              },
+              {
+                "source": "Google Cloud",
+                "target": "Revenue",
+                "value": 43229
+              },
+              {
+                "source": "Other Bets",
+                "target": "Revenue",
+                "value": 1648
+              },
+              {
+                "source": "Revenue hedging gains or losses",
+                "target": "Revenue",
+                "value": 211
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 146306
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 203712
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 49326
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 27808
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 14188
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 112390
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 112390
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 7425
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 19697
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 100118
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2023,
+          "periodType": "annual",
+          "periodEnd": "2023-12-31",
+          "sourceIds": [
+            "alphabet-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 307394,
+            "costOfRevenue": 133332,
+            "grossProfit": 174062,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 45427
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 27917
+              },
+              {
+                "label": "General and administrative",
+                "amount": 16425
+              }
+            ],
+            "operatingIncome": 84293,
+            "nonOperatingIncomeNet": 1424,
+            "pretaxIncome": 85717,
+            "incomeTaxExpense": 11922,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 73795,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "segments_with_hedging_adjustment",
+            "items": [
+              {
+                "label": "Google Services",
+                "amount": 272543
+              },
+              {
+                "label": "Google Cloud",
+                "amount": 33088
+              },
+              {
+                "label": "Other Bets",
+                "amount": 1527
+              },
+              {
+                "label": "Revenue hedging gains or losses",
+                "amount": 236
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Google Services",
+              "revenue": 272543,
+              "operatingIncome": 95858,
+              "isReconciliation": false
+            },
+            {
+              "label": "Google Cloud",
+              "revenue": 33088,
+              "operatingIncome": 1716,
+              "isReconciliation": false
+            },
+            {
+              "label": "Other Bets",
+              "revenue": 1527,
+              "operatingIncome": -4095,
+              "isReconciliation": false
+            },
+            {
+              "label": "Unallocated reconciliation (revenue hedging; Alphabet-level operating costs)",
+              "revenue": 236,
+              "operatingIncome": -9186,
+              "isReconciliation": true
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 56.625,
+            "operatingMarginPct": 27.4218,
+            "netMarginPct": 24.0066
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Google Services",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Google Cloud",
+                "category": "revenue"
+              },
+              {
+                "name": "Other Bets",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue hedging gains or losses",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Google Services",
+                "target": "Revenue",
+                "value": 272543
+              },
+              {
+                "source": "Google Cloud",
+                "target": "Revenue",
+                "value": 33088
+              },
+              {
+                "source": "Other Bets",
+                "target": "Revenue",
+                "value": 1527
+              },
+              {
+                "source": "Revenue hedging gains or losses",
+                "target": "Revenue",
+                "value": 236
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 133332
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 174062
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 45427
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 27917
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 16425
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 84293
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 84293
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 1424
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 11922
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 73795
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "ticker": "AMZN",
+      "sources": [
+        {
+          "id": "amazon-annual",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+          "type": "annual_report_or_annual_results",
+          "sections": [
+            "Consolidated income statement",
+            "Revenue disaggregation",
+            "Segment information"
+          ]
+        }
+      ],
+      "notes": [
+        "Gross profit is calculated as net sales minus cost of sales; fulfillment and technology infrastructure are separate expense lines. Technology and infrastructure is not equivalent to R&D."
+      ],
+      "periods": [
+        {
+          "fiscalYear": 2025,
+          "periodType": "annual",
+          "periodEnd": "2025-12-31",
+          "sourceIds": [
+            "amazon-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 716924,
+            "costOfRevenue": 356414,
+            "grossProfit": 360510,
+            "operatingExpenses": [
+              {
+                "label": "Fulfillment",
+                "amount": 109074
+              },
+              {
+                "label": "Technology and infrastructure",
+                "amount": 108521
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 47129
+              },
+              {
+                "label": "General and administrative",
+                "amount": 11172
+              },
+              {
+                "label": "Other operating expense, net",
+                "amount": 4639
+              }
+            ],
+            "operatingIncome": 79975,
+            "nonOperatingIncomeNet": 17336,
+            "pretaxIncome": 97311,
+            "incomeTaxExpense": 19087,
+            "postTaxAdjustmentsNet": -554,
+            "netIncome": 77670,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "sales_categories",
+            "items": [
+              {
+                "label": "Online stores",
+                "amount": 269287
+              },
+              {
+                "label": "Physical stores",
+                "amount": 22561
+              },
+              {
+                "label": "Third-party seller services",
+                "amount": 172162
+              },
+              {
+                "label": "Advertising services",
+                "amount": 68635
+              },
+              {
+                "label": "Subscription services",
+                "amount": 49619
+              },
+              {
+                "label": "AWS",
+                "amount": 128725
+              },
+              {
+                "label": "Other sales",
+                "amount": 5935
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "North America",
+              "revenue": 426305,
+              "operatingIncome": 29619,
+              "isReconciliation": false
+            },
+            {
+              "label": "International",
+              "revenue": 161894,
+              "operatingIncome": 4750,
+              "isReconciliation": false
+            },
+            {
+              "label": "AWS",
+              "revenue": 128725,
+              "operatingIncome": 45606,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 50.2857,
+            "operatingMarginPct": 11.1553,
+            "netMarginPct": 10.8338
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Online stores",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Physical stores",
+                "category": "revenue"
+              },
+              {
+                "name": "Third-party seller services",
+                "category": "revenue"
+              },
+              {
+                "name": "Advertising services",
+                "category": "revenue"
+              },
+              {
+                "name": "Subscription services",
+                "category": "revenue"
+              },
+              {
+                "name": "AWS",
+                "category": "revenue"
+              },
+              {
+                "name": "Other sales",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Fulfillment",
+                "category": "expense"
+              },
+              {
+                "name": "Technology and infrastructure",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Other operating expense, net",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "After-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Equity-method investment loss, net of tax",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Online stores",
+                "target": "Revenue",
+                "value": 269287
+              },
+              {
+                "source": "Physical stores",
+                "target": "Revenue",
+                "value": 22561
+              },
+              {
+                "source": "Third-party seller services",
+                "target": "Revenue",
+                "value": 172162
+              },
+              {
+                "source": "Advertising services",
+                "target": "Revenue",
+                "value": 68635
+              },
+              {
+                "source": "Subscription services",
+                "target": "Revenue",
+                "value": 49619
+              },
+              {
+                "source": "AWS",
+                "target": "Revenue",
+                "value": 128725
+              },
+              {
+                "source": "Other sales",
+                "target": "Revenue",
+                "value": 5935
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 356414
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 360510
+              },
+              {
+                "source": "Gross profit",
+                "target": "Fulfillment",
+                "value": 109074
+              },
+              {
+                "source": "Gross profit",
+                "target": "Technology and infrastructure",
+                "value": 108521
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 47129
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 11172
+              },
+              {
+                "source": "Gross profit",
+                "target": "Other operating expense, net",
+                "value": 4639
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 79975
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 79975
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 17336
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 19087
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "After-tax income",
+                "value": 78224
+              },
+              {
+                "source": "After-tax income",
+                "target": "Equity-method investment loss, net of tax",
+                "value": 554
+              },
+              {
+                "source": "After-tax income",
+                "target": "Net income",
+                "value": 77670
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2024,
+          "periodType": "annual",
+          "periodEnd": "2024-12-31",
+          "sourceIds": [
+            "amazon-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 637959,
+            "costOfRevenue": 326288,
+            "grossProfit": 311671,
+            "operatingExpenses": [
+              {
+                "label": "Fulfillment",
+                "amount": 98505
+              },
+              {
+                "label": "Technology and infrastructure",
+                "amount": 88544
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 43907
+              },
+              {
+                "label": "General and administrative",
+                "amount": 11359
+              },
+              {
+                "label": "Other operating expense, net",
+                "amount": 763
+              }
+            ],
+            "operatingIncome": 68593,
+            "nonOperatingIncomeNet": 21,
+            "pretaxIncome": 68614,
+            "incomeTaxExpense": 9265,
+            "postTaxAdjustmentsNet": -101,
+            "netIncome": 59248,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "sales_categories",
+            "items": [
+              {
+                "label": "Online stores",
+                "amount": 247029
+              },
+              {
+                "label": "Physical stores",
+                "amount": 21215
+              },
+              {
+                "label": "Third-party seller services",
+                "amount": 156146
+              },
+              {
+                "label": "Advertising services",
+                "amount": 56214
+              },
+              {
+                "label": "Subscription services",
+                "amount": 44374
+              },
+              {
+                "label": "AWS",
+                "amount": 107556
+              },
+              {
+                "label": "Other sales",
+                "amount": 5425
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "North America",
+              "revenue": 387497,
+              "operatingIncome": 24967,
+              "isReconciliation": false
+            },
+            {
+              "label": "International",
+              "revenue": 142906,
+              "operatingIncome": 3792,
+              "isReconciliation": false
+            },
+            {
+              "label": "AWS",
+              "revenue": 107556,
+              "operatingIncome": 39834,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 48.8544,
+            "operatingMarginPct": 10.7519,
+            "netMarginPct": 9.2871
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Online stores",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Physical stores",
+                "category": "revenue"
+              },
+              {
+                "name": "Third-party seller services",
+                "category": "revenue"
+              },
+              {
+                "name": "Advertising services",
+                "category": "revenue"
+              },
+              {
+                "name": "Subscription services",
+                "category": "revenue"
+              },
+              {
+                "name": "AWS",
+                "category": "revenue"
+              },
+              {
+                "name": "Other sales",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Fulfillment",
+                "category": "expense"
+              },
+              {
+                "name": "Technology and infrastructure",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Other operating expense, net",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "After-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Equity-method investment loss, net of tax",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Online stores",
+                "target": "Revenue",
+                "value": 247029
+              },
+              {
+                "source": "Physical stores",
+                "target": "Revenue",
+                "value": 21215
+              },
+              {
+                "source": "Third-party seller services",
+                "target": "Revenue",
+                "value": 156146
+              },
+              {
+                "source": "Advertising services",
+                "target": "Revenue",
+                "value": 56214
+              },
+              {
+                "source": "Subscription services",
+                "target": "Revenue",
+                "value": 44374
+              },
+              {
+                "source": "AWS",
+                "target": "Revenue",
+                "value": 107556
+              },
+              {
+                "source": "Other sales",
+                "target": "Revenue",
+                "value": 5425
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 326288
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 311671
+              },
+              {
+                "source": "Gross profit",
+                "target": "Fulfillment",
+                "value": 98505
+              },
+              {
+                "source": "Gross profit",
+                "target": "Technology and infrastructure",
+                "value": 88544
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 43907
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 11359
+              },
+              {
+                "source": "Gross profit",
+                "target": "Other operating expense, net",
+                "value": 763
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 68593
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 68593
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 21
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 9265
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "After-tax income",
+                "value": 59349
+              },
+              {
+                "source": "After-tax income",
+                "target": "Equity-method investment loss, net of tax",
+                "value": 101
+              },
+              {
+                "source": "After-tax income",
+                "target": "Net income",
+                "value": 59248
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2023,
+          "periodType": "annual",
+          "periodEnd": "2023-12-31",
+          "sourceIds": [
+            "amazon-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 574785,
+            "costOfRevenue": 304739,
+            "grossProfit": 270046,
+            "operatingExpenses": [
+              {
+                "label": "Fulfillment",
+                "amount": 90619
+              },
+              {
+                "label": "Technology and infrastructure",
+                "amount": 85622
+              },
+              {
+                "label": "Sales and marketing",
+                "amount": 44370
+              },
+              {
+                "label": "General and administrative",
+                "amount": 11816
+              },
+              {
+                "label": "Other operating expense, net",
+                "amount": 767
+              }
+            ],
+            "operatingIncome": 36852,
+            "nonOperatingIncomeNet": 705,
+            "pretaxIncome": 37557,
+            "incomeTaxExpense": 7120,
+            "postTaxAdjustmentsNet": -12,
+            "netIncome": 30425,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "sales_categories",
+            "items": [
+              {
+                "label": "Online stores",
+                "amount": 231872
+              },
+              {
+                "label": "Physical stores",
+                "amount": 20030
+              },
+              {
+                "label": "Third-party seller services",
+                "amount": 140053
+              },
+              {
+                "label": "Advertising services",
+                "amount": 46906
+              },
+              {
+                "label": "Subscription services",
+                "amount": 40209
+              },
+              {
+                "label": "AWS",
+                "amount": 90757
+              },
+              {
+                "label": "Other sales",
+                "amount": 4958
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "North America",
+              "revenue": 352828,
+              "operatingIncome": 14877,
+              "isReconciliation": false
+            },
+            {
+              "label": "International",
+              "revenue": 131200,
+              "operatingIncome": -2656,
+              "isReconciliation": false
+            },
+            {
+              "label": "AWS",
+              "revenue": 90757,
+              "operatingIncome": 24631,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 46.9821,
+            "operatingMarginPct": 6.4114,
+            "netMarginPct": 5.2933
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Online stores",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Physical stores",
+                "category": "revenue"
+              },
+              {
+                "name": "Third-party seller services",
+                "category": "revenue"
+              },
+              {
+                "name": "Advertising services",
+                "category": "revenue"
+              },
+              {
+                "name": "Subscription services",
+                "category": "revenue"
+              },
+              {
+                "name": "AWS",
+                "category": "revenue"
+              },
+              {
+                "name": "Other sales",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Fulfillment",
+                "category": "expense"
+              },
+              {
+                "name": "Technology and infrastructure",
+                "category": "expense"
+              },
+              {
+                "name": "Sales and marketing",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Other operating expense, net",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "After-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Equity-method investment loss, net of tax",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Online stores",
+                "target": "Revenue",
+                "value": 231872
+              },
+              {
+                "source": "Physical stores",
+                "target": "Revenue",
+                "value": 20030
+              },
+              {
+                "source": "Third-party seller services",
+                "target": "Revenue",
+                "value": 140053
+              },
+              {
+                "source": "Advertising services",
+                "target": "Revenue",
+                "value": 46906
+              },
+              {
+                "source": "Subscription services",
+                "target": "Revenue",
+                "value": 40209
+              },
+              {
+                "source": "AWS",
+                "target": "Revenue",
+                "value": 90757
+              },
+              {
+                "source": "Other sales",
+                "target": "Revenue",
+                "value": 4958
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 304739
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 270046
+              },
+              {
+                "source": "Gross profit",
+                "target": "Fulfillment",
+                "value": 90619
+              },
+              {
+                "source": "Gross profit",
+                "target": "Technology and infrastructure",
+                "value": 85622
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales and marketing",
+                "value": 44370
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 11816
+              },
+              {
+                "source": "Gross profit",
+                "target": "Other operating expense, net",
+                "value": 767
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 36852
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 36852
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 705
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 7120
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "After-tax income",
+                "value": 30437
+              },
+              {
+                "source": "After-tax income",
+                "target": "Equity-method investment loss, net of tax",
+                "value": 12
+              },
+              {
+                "source": "After-tax income",
+                "target": "Net income",
+                "value": 30425
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta Platforms",
+      "ticker": "META",
+      "sources": [
+        {
+          "id": "meta-annual",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "type": "annual_report_or_annual_results",
+          "sections": [
+            "Consolidated income statement",
+            "Revenue disaggregation",
+            "Segment information"
+          ]
+        }
+      ],
+      "notes": [],
+      "periods": [
+        {
+          "fiscalYear": 2025,
+          "periodType": "annual",
+          "periodEnd": "2025-12-31",
+          "sourceIds": [
+            "meta-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 200966,
+            "costOfRevenue": 36175,
+            "grossProfit": 164791,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 57372
+              },
+              {
+                "label": "Marketing and sales",
+                "amount": 11991
+              },
+              {
+                "label": "General and administrative",
+                "amount": 12152
+              }
+            ],
+            "operatingIncome": 83276,
+            "nonOperatingIncomeNet": 2656,
+            "pretaxIncome": 85932,
+            "incomeTaxExpense": 25474,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 60458,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "operating_segments",
+            "items": [
+              {
+                "label": "Family of Apps",
+                "amount": 198759
+              },
+              {
+                "label": "Reality Labs",
+                "amount": 2207
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Family of Apps",
+              "revenue": 198759,
+              "operatingIncome": 102469,
+              "isReconciliation": false
+            },
+            {
+              "label": "Reality Labs",
+              "revenue": 2207,
+              "operatingIncome": -19193,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 81.9994,
+            "operatingMarginPct": 41.4379,
+            "netMarginPct": 30.0837
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Family of Apps",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Reality Labs",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Marketing and sales",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Family of Apps",
+                "target": "Revenue",
+                "value": 198759
+              },
+              {
+                "source": "Reality Labs",
+                "target": "Revenue",
+                "value": 2207
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 36175
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 164791
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 57372
+              },
+              {
+                "source": "Gross profit",
+                "target": "Marketing and sales",
+                "value": 11991
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 12152
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 83276
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 83276
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 2656
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 25474
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 60458
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2024,
+          "periodType": "annual",
+          "periodEnd": "2024-12-31",
+          "sourceIds": [
+            "meta-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 164501,
+            "costOfRevenue": 30161,
+            "grossProfit": 134340,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 43873
+              },
+              {
+                "label": "Marketing and sales",
+                "amount": 11347
+              },
+              {
+                "label": "General and administrative",
+                "amount": 9740
+              }
+            ],
+            "operatingIncome": 69380,
+            "nonOperatingIncomeNet": 1283,
+            "pretaxIncome": 70663,
+            "incomeTaxExpense": 8303,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 62360,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "operating_segments",
+            "items": [
+              {
+                "label": "Family of Apps",
+                "amount": 162355
+              },
+              {
+                "label": "Reality Labs",
+                "amount": 2146
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Family of Apps",
+              "revenue": 162355,
+              "operatingIncome": 87109,
+              "isReconciliation": false
+            },
+            {
+              "label": "Reality Labs",
+              "revenue": 2146,
+              "operatingIncome": -17729,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 81.6652,
+            "operatingMarginPct": 42.176,
+            "netMarginPct": 37.9086
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Family of Apps",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Reality Labs",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Marketing and sales",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Family of Apps",
+                "target": "Revenue",
+                "value": 162355
+              },
+              {
+                "source": "Reality Labs",
+                "target": "Revenue",
+                "value": 2146
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 30161
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 134340
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 43873
+              },
+              {
+                "source": "Gross profit",
+                "target": "Marketing and sales",
+                "value": 11347
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 9740
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 69380
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 69380
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 1283
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 8303
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 62360
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2023,
+          "periodType": "annual",
+          "periodEnd": "2023-12-31",
+          "sourceIds": [
+            "meta-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 134902,
+            "costOfRevenue": 25959,
+            "grossProfit": 108943,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 38483
+              },
+              {
+                "label": "Marketing and sales",
+                "amount": 12301
+              },
+              {
+                "label": "General and administrative",
+                "amount": 11408
+              }
+            ],
+            "operatingIncome": 46751,
+            "nonOperatingIncomeNet": 677,
+            "pretaxIncome": 47428,
+            "incomeTaxExpense": 8330,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 39098,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "operating_segments",
+            "items": [
+              {
+                "label": "Family of Apps",
+                "amount": 133006
+              },
+              {
+                "label": "Reality Labs",
+                "amount": 1896
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Family of Apps",
+              "revenue": 133006,
+              "operatingIncome": 62871,
+              "isReconciliation": false
+            },
+            {
+              "label": "Reality Labs",
+              "revenue": 1896,
+              "operatingIncome": -16120,
+              "isReconciliation": false
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 80.7571,
+            "operatingMarginPct": 34.6555,
+            "netMarginPct": 28.9825
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Family of Apps",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Reality Labs",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Marketing and sales",
+                "category": "expense"
+              },
+              {
+                "name": "General and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Family of Apps",
+                "target": "Revenue",
+                "value": 133006
+              },
+              {
+                "source": "Reality Labs",
+                "target": "Revenue",
+                "value": 1896
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 25959
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 108943
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 38483
+              },
+              {
+                "source": "Gross profit",
+                "target": "Marketing and sales",
+                "value": 12301
+              },
+              {
+                "source": "Gross profit",
+                "target": "General and administrative",
+                "value": 11408
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 46751
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 46751
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 677
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 8330
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 39098
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "ticker": "NVDA",
+      "sources": [
+        {
+          "id": "nvidia-annual",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "type": "annual_report_or_annual_results",
+          "sections": [
+            "Consolidated income statement",
+            "Revenue disaggregation",
+            "Segment information"
+          ]
+        }
+      ],
+      "notes": [
+        "End markets are distinct from reportable operating segments. Fiscal year ends in January."
+      ],
+      "periods": [
+        {
+          "fiscalYear": 2026,
+          "periodType": "annual",
+          "periodEnd": "2026-01-25",
+          "sourceIds": [
+            "nvidia-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 215938,
+            "costOfRevenue": 62475,
+            "grossProfit": 153463,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 18497
+              },
+              {
+                "label": "Sales, general and administrative",
+                "amount": 4579
+              }
+            ],
+            "operatingIncome": 130387,
+            "nonOperatingIncomeNet": 11063,
+            "pretaxIncome": 141450,
+            "incomeTaxExpense": 21383,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 120067,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "end_markets",
+            "items": [
+              {
+                "label": "Data Center",
+                "amount": 193737
+              },
+              {
+                "label": "Gaming",
+                "amount": 16042
+              },
+              {
+                "label": "Professional Visualization",
+                "amount": 3191
+              },
+              {
+                "label": "Automotive",
+                "amount": 2349
+              },
+              {
+                "label": "OEM and Other",
+                "amount": 619
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Compute & Networking",
+              "revenue": 193479,
+              "operatingIncome": 130141,
+              "isReconciliation": false
+            },
+            {
+              "label": "Graphics",
+              "revenue": 22459,
+              "operatingIncome": 9156,
+              "isReconciliation": false
+            },
+            {
+              "label": "Unallocated corporate expenses",
+              "revenue": null,
+              "operatingIncome": -8910,
+              "isReconciliation": true
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 71.0681,
+            "operatingMarginPct": 60.3817,
+            "netMarginPct": 55.6025
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Data Center",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Gaming",
+                "category": "revenue"
+              },
+              {
+                "name": "Professional Visualization",
+                "category": "revenue"
+              },
+              {
+                "name": "Automotive",
+                "category": "revenue"
+              },
+              {
+                "name": "OEM and Other",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Data Center",
+                "target": "Revenue",
+                "value": 193737
+              },
+              {
+                "source": "Gaming",
+                "target": "Revenue",
+                "value": 16042
+              },
+              {
+                "source": "Professional Visualization",
+                "target": "Revenue",
+                "value": 3191
+              },
+              {
+                "source": "Automotive",
+                "target": "Revenue",
+                "value": 2349
+              },
+              {
+                "source": "OEM and Other",
+                "target": "Revenue",
+                "value": 619
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 62475
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 153463
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 18497
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales, general and administrative",
+                "value": 4579
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 130387
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 130387
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 11063
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 21383
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 120067
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2025,
+          "periodType": "annual",
+          "periodEnd": "2025-01-26",
+          "sourceIds": [
+            "nvidia-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 130497,
+            "costOfRevenue": 32639,
+            "grossProfit": 97858,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 12914
+              },
+              {
+                "label": "Sales, general and administrative",
+                "amount": 3491
+              }
+            ],
+            "operatingIncome": 81453,
+            "nonOperatingIncomeNet": 2573,
+            "pretaxIncome": 84026,
+            "incomeTaxExpense": 11146,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 72880,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "end_markets",
+            "items": [
+              {
+                "label": "Data Center",
+                "amount": 115186
+              },
+              {
+                "label": "Gaming",
+                "amount": 11350
+              },
+              {
+                "label": "Professional Visualization",
+                "amount": 1878
+              },
+              {
+                "label": "Automotive",
+                "amount": 1694
+              },
+              {
+                "label": "OEM and Other",
+                "amount": 389
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Compute & Networking",
+              "revenue": 116193,
+              "operatingIncome": 82875,
+              "isReconciliation": false
+            },
+            {
+              "label": "Graphics",
+              "revenue": 14304,
+              "operatingIncome": 5085,
+              "isReconciliation": false
+            },
+            {
+              "label": "Unallocated corporate expenses",
+              "revenue": null,
+              "operatingIncome": -6507,
+              "isReconciliation": true
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 74.9887,
+            "operatingMarginPct": 62.4175,
+            "netMarginPct": 55.848
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Data Center",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Gaming",
+                "category": "revenue"
+              },
+              {
+                "name": "Professional Visualization",
+                "category": "revenue"
+              },
+              {
+                "name": "Automotive",
+                "category": "revenue"
+              },
+              {
+                "name": "OEM and Other",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Data Center",
+                "target": "Revenue",
+                "value": 115186
+              },
+              {
+                "source": "Gaming",
+                "target": "Revenue",
+                "value": 11350
+              },
+              {
+                "source": "Professional Visualization",
+                "target": "Revenue",
+                "value": 1878
+              },
+              {
+                "source": "Automotive",
+                "target": "Revenue",
+                "value": 1694
+              },
+              {
+                "source": "OEM and Other",
+                "target": "Revenue",
+                "value": 389
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 32639
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 97858
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 12914
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales, general and administrative",
+                "value": 3491
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 81453
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 81453
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 2573
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 11146
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 72880
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        },
+        {
+          "fiscalYear": 2024,
+          "periodType": "annual",
+          "periodEnd": "2024-01-28",
+          "sourceIds": [
+            "nvidia-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 60922,
+            "costOfRevenue": 16621,
+            "grossProfit": 44301,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 8675
+              },
+              {
+                "label": "Sales, general and administrative",
+                "amount": 2654
+              }
+            ],
+            "operatingIncome": 32972,
+            "nonOperatingIncomeNet": 846,
+            "pretaxIncome": 33818,
+            "incomeTaxExpense": 4058,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 29760,
+            "netIncomeAttributableToParent": null
+          },
+          "revenueBreakdown": {
+            "classification": "end_markets",
+            "items": [
+              {
+                "label": "Data Center",
+                "amount": 47525
+              },
+              {
+                "label": "Gaming",
+                "amount": 10447
+              },
+              {
+                "label": "Professional Visualization",
+                "amount": 1553
+              },
+              {
+                "label": "Automotive",
+                "amount": 1091
+              },
+              {
+                "label": "OEM and Other",
+                "amount": 306
+              }
+            ]
+          },
+          "operatingSegments": [
+            {
+              "label": "Compute & Networking",
+              "revenue": 47405,
+              "operatingIncome": 32016,
+              "isReconciliation": false
+            },
+            {
+              "label": "Graphics",
+              "revenue": 13517,
+              "operatingIncome": 5846,
+              "isReconciliation": false
+            },
+            {
+              "label": "Unallocated corporate expenses",
+              "revenue": null,
+              "operatingIncome": -4890,
+              "isReconciliation": true
+            }
+          ],
+          "derivedMetrics": {
+            "grossMarginPct": 72.7176,
+            "operatingMarginPct": 54.1217,
+            "netMarginPct": 48.8493
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Data Center",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Gaming",
+                "category": "revenue"
+              },
+              {
+                "name": "Professional Visualization",
+                "category": "revenue"
+              },
+              {
+                "name": "Automotive",
+                "category": "revenue"
+              },
+              {
+                "name": "OEM and Other",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Sales, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Data Center",
+                "target": "Revenue",
+                "value": 47525
+              },
+              {
+                "source": "Gaming",
+                "target": "Revenue",
+                "value": 10447
+              },
+              {
+                "source": "Professional Visualization",
+                "target": "Revenue",
+                "value": 1553
+              },
+              {
+                "source": "Automotive",
+                "target": "Revenue",
+                "value": 1091
+              },
+              {
+                "source": "OEM and Other",
+                "target": "Revenue",
+                "value": 306
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 16621
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 44301
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 8675
+              },
+              {
+                "source": "Gross profit",
+                "target": "Sales, general and administrative",
+                "value": 2654
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 32972
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 32972
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 846
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 4058
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 29760
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true,
+            "segmentsReconcile": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "ticker": "TSLA",
+      "sources": [
+        {
+          "id": "tesla-annual",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+          "type": "annual_report_or_annual_results",
+          "sections": [
+            "Consolidated income statement",
+            "Revenue disaggregation",
+            "Segment information"
+          ]
+        }
+      ],
+      "notes": [
+        "Net income is consolidated, before allocation to noncontrolling interests. Parent-attributable net income is separately stored."
+      ],
+      "periods": [
+        {
+          "fiscalYear": 2025,
+          "periodType": "annual",
+          "periodEnd": "2025-12-31",
+          "sourceIds": [
+            "tesla-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 94827,
+            "costOfRevenue": 77733,
+            "grossProfit": 17094,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 6411
+              },
+              {
+                "label": "Selling, general and administrative",
+                "amount": 5834
+              },
+              {
+                "label": "Restructuring and other",
+                "amount": 494
+              }
+            ],
+            "operatingIncome": 4355,
+            "nonOperatingIncomeNet": 923,
+            "pretaxIncome": 5278,
+            "incomeTaxExpense": 1423,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 3855,
+            "netIncomeAttributableToParent": 3794
+          },
+          "revenueBreakdown": {
+            "classification": "revenue_categories",
+            "items": [
+              {
+                "label": "Automotive",
+                "amount": 69526
+              },
+              {
+                "label": "Energy generation and storage",
+                "amount": 12771
+              },
+              {
+                "label": "Services and other",
+                "amount": 12530
+              }
+            ]
+          },
+          "operatingSegments": null,
+          "derivedMetrics": {
+            "grossMarginPct": 18.0265,
+            "operatingMarginPct": 4.5926,
+            "netMarginPct": 4.0653
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Automotive",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Energy generation and storage",
+                "category": "revenue"
+              },
+              {
+                "name": "Services and other",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Selling, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Restructuring and other",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Automotive",
+                "target": "Revenue",
+                "value": 69526
+              },
+              {
+                "source": "Energy generation and storage",
+                "target": "Revenue",
+                "value": 12771
+              },
+              {
+                "source": "Services and other",
+                "target": "Revenue",
+                "value": 12530
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 77733
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 17094
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 6411
+              },
+              {
+                "source": "Gross profit",
+                "target": "Selling, general and administrative",
+                "value": 5834
+              },
+              {
+                "source": "Gross profit",
+                "target": "Restructuring and other",
+                "value": 494
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 4355
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 4355
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 923
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 1423
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 3855
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true
+          }
+        },
+        {
+          "fiscalYear": 2024,
+          "periodType": "annual",
+          "periodEnd": "2024-12-31",
+          "sourceIds": [
+            "tesla-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 97690,
+            "costOfRevenue": 80240,
+            "grossProfit": 17450,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 4540
+              },
+              {
+                "label": "Selling, general and administrative",
+                "amount": 5150
+              },
+              {
+                "label": "Restructuring and other",
+                "amount": 684
+              }
+            ],
+            "operatingIncome": 7076,
+            "nonOperatingIncomeNet": 1914,
+            "pretaxIncome": 8990,
+            "incomeTaxExpense": 1837,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 7153,
+            "netIncomeAttributableToParent": 7091
+          },
+          "revenueBreakdown": {
+            "classification": "revenue_categories",
+            "items": [
+              {
+                "label": "Automotive",
+                "amount": 77070
+              },
+              {
+                "label": "Energy generation and storage",
+                "amount": 10086
+              },
+              {
+                "label": "Services and other",
+                "amount": 10534
+              }
+            ]
+          },
+          "operatingSegments": null,
+          "derivedMetrics": {
+            "grossMarginPct": 17.8626,
+            "operatingMarginPct": 7.2433,
+            "netMarginPct": 7.3221
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Automotive",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Energy generation and storage",
+                "category": "revenue"
+              },
+              {
+                "name": "Services and other",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Selling, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Restructuring and other",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Income tax expense",
+                "category": "expense"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              }
+            ],
+            "links": [
+              {
+                "source": "Automotive",
+                "target": "Revenue",
+                "value": 77070
+              },
+              {
+                "source": "Energy generation and storage",
+                "target": "Revenue",
+                "value": 10086
+              },
+              {
+                "source": "Services and other",
+                "target": "Revenue",
+                "value": 10534
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 80240
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 17450
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 4540
+              },
+              {
+                "source": "Gross profit",
+                "target": "Selling, general and administrative",
+                "value": 5150
+              },
+              {
+                "source": "Gross profit",
+                "target": "Restructuring and other",
+                "value": 684
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 7076
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 7076
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 1914
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Income tax expense",
+                "value": 1837
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 7153
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true
+          }
+        },
+        {
+          "fiscalYear": 2023,
+          "periodType": "annual",
+          "periodEnd": "2023-12-31",
+          "sourceIds": [
+            "tesla-annual"
+          ],
+          "incomeStatement": {
+            "revenue": 96773,
+            "costOfRevenue": 79113,
+            "grossProfit": 17660,
+            "operatingExpenses": [
+              {
+                "label": "Research and development",
+                "amount": 3969
+              },
+              {
+                "label": "Selling, general and administrative",
+                "amount": 4800
+              },
+              {
+                "label": "Restructuring and other",
+                "amount": 0
+              }
+            ],
+            "operatingIncome": 8891,
+            "nonOperatingIncomeNet": 1082,
+            "pretaxIncome": 9973,
+            "incomeTaxExpense": -5001,
+            "postTaxAdjustmentsNet": 0,
+            "netIncome": 14974,
+            "netIncomeAttributableToParent": 14997
+          },
+          "revenueBreakdown": {
+            "classification": "revenue_categories",
+            "items": [
+              {
+                "label": "Automotive",
+                "amount": 82419
+              },
+              {
+                "label": "Energy generation and storage",
+                "amount": 6035
+              },
+              {
+                "label": "Services and other",
+                "amount": 8319
+              }
+            ]
+          },
+          "operatingSegments": null,
+          "derivedMetrics": {
+            "grossMarginPct": 18.2489,
+            "operatingMarginPct": 9.1875,
+            "netMarginPct": 15.4733
+          },
+          "sankey": {
+            "nodes": [
+              {
+                "name": "Automotive",
+                "category": "revenue"
+              },
+              {
+                "name": "Revenue",
+                "category": "subtotal"
+              },
+              {
+                "name": "Energy generation and storage",
+                "category": "revenue"
+              },
+              {
+                "name": "Services and other",
+                "category": "revenue"
+              },
+              {
+                "name": "Cost of revenue",
+                "category": "expense"
+              },
+              {
+                "name": "Gross profit",
+                "category": "subtotal"
+              },
+              {
+                "name": "Research and development",
+                "category": "expense"
+              },
+              {
+                "name": "Selling, general and administrative",
+                "category": "expense"
+              },
+              {
+                "name": "Operating income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Pre-tax income",
+                "category": "subtotal"
+              },
+              {
+                "name": "Non-operating income, net",
+                "category": "income"
+              },
+              {
+                "name": "Net income",
+                "category": "profit"
+              },
+              {
+                "name": "Income tax benefit",
+                "category": "income"
+              }
+            ],
+            "links": [
+              {
+                "source": "Automotive",
+                "target": "Revenue",
+                "value": 82419
+              },
+              {
+                "source": "Energy generation and storage",
+                "target": "Revenue",
+                "value": 6035
+              },
+              {
+                "source": "Services and other",
+                "target": "Revenue",
+                "value": 8319
+              },
+              {
+                "source": "Revenue",
+                "target": "Cost of revenue",
+                "value": 79113
+              },
+              {
+                "source": "Revenue",
+                "target": "Gross profit",
+                "value": 17660
+              },
+              {
+                "source": "Gross profit",
+                "target": "Research and development",
+                "value": 3969
+              },
+              {
+                "source": "Gross profit",
+                "target": "Selling, general and administrative",
+                "value": 4800
+              },
+              {
+                "source": "Gross profit",
+                "target": "Operating income",
+                "value": 8891
+              },
+              {
+                "source": "Operating income",
+                "target": "Pre-tax income",
+                "value": 8891
+              },
+              {
+                "source": "Non-operating income, net",
+                "target": "Pre-tax income",
+                "value": 1082
+              },
+              {
+                "source": "Pre-tax income",
+                "target": "Net income",
+                "value": 9973
+              },
+              {
+                "source": "Income tax benefit",
+                "target": "Net income",
+                "value": 5001
+              }
+            ]
+          },
+          "validation": {
+            "revenueReconciles": true,
+            "operatingIncomeReconciles": true,
+            "netIncomeReconciles": true,
+            "internalSankeyNodesBalance": true
+          }
+        }
+      ]
+    }
+  ]
+}
